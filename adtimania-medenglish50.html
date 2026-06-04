@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<title>MedEnglish 50 · ADTIMANIA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #070B14;
+  --surface: #0E1420;
+  --surface2: #141C2E;
+  --border: #1C2640;
+  --border2: #243050;
+  --accent: #3B82F6;
+  --accent2: #06B6D4;
+  --green: #10B981;
+  --red: #EF4444;
+  --gold: #F59E0B;
+  --text: #E2E8F0;
+  --muted: #64748B;
+  --muted2: #94A3B8;
+  --font: 'Outfit', sans-serif;
+  --mono: 'JetBrains Mono', monospace;
+}
+.theme-teal { --accent: #14B8A6; --accent2: #06B6D4; }
+.theme-violet { --accent: #8B5CF6; --accent2: #A78BFA; }
+.theme-rose { --accent: #F43F5E; --accent2: #FB7185; }
+.theme-amber { --accent: #F59E0B; --accent2: #FBBF24; }
+
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:var(--font);font-size:15px;line-height:1.5;overflow:hidden;}
+button{font-family:var(--font);cursor:pointer;border:none;outline:none;}
+input{font-family:var(--font);}
+
+/* ── LAYOUT ── */
+#app{height:100vh;display:flex;flex-direction:column;max-width:480px;margin:0 auto;position:relative;}
+
+/* ── HEADER ── */
+.header{
+  padding:14px 18px 12px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+}
+.logo{font-size:18px;font-weight:900;letter-spacing:-0.5px;line-height:1;}
+.logo span.blue{color:var(--accent);}
+.logo span.cyan{color:var(--accent2);}
+.logo-sub{font-size:9px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;margin-top:2px;}
+.header-actions{display:flex;gap:8px;align-items:center;}
+.icon-btn{
+  width:36px;height:36px;border-radius:10px;
+  background:var(--surface2);border:1px solid var(--border);
+  color:var(--muted2);font-size:16px;display:flex;align-items:center;justify-content:center;
+  transition:all .2s;
+}
+.icon-btn:hover{background:var(--border);color:var(--text);}
+.badge-count{
+  position:absolute;top:-4px;right:-4px;
+  background:var(--accent);color:#fff;
+  font-size:9px;font-weight:700;
+  width:16px;height:16px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+}
+.pos-rel{position:relative;}
+
+/* ── NAV TABS ── */
+.nav-tabs{
+  display:flex;
+  background:var(--surface);
+  border-bottom:1px solid var(--border);
+  flex-shrink:0;
+  overflow-x:auto;
+}
+.nav-tabs::-webkit-scrollbar{display:none;}
+.nav-tab{
+  flex:1;min-width:0;
+  padding:10px 6px 9px;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  background:none;color:var(--muted);
+  border-bottom:2px solid transparent;
+  font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+  transition:all .2s;white-space:nowrap;
+}
+.nav-tab .tab-icon{font-size:18px;}
+.nav-tab.active{color:var(--accent);border-bottom-color:var(--accent);}
+
+/* ── PAGES ── */
+.page{display:none;flex:1;overflow-y:auto;flex-direction:column;}
+.page.active{display:flex;}
+.page::-webkit-scrollbar{width:3px;}
+.page::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px;}
+
+/* ── HOME PAGE ── */
+.home-hero{
+  margin:16px;border-radius:20px;
+  background:linear-gradient(135deg,#0D1F40 0%,#0A1628 40%,#0D0F20 100%);
+  border:1px solid var(--border2);
+  padding:24px 20px;position:relative;overflow:hidden;
+}
+.home-hero::before{
+  content:'';position:absolute;top:-40px;right:-40px;
+  width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle,rgba(59,130,246,.15) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(59,130,246,.1);border:1px solid rgba(59,130,246,.25);
+  border-radius:20px;padding:4px 12px;
+  font-size:10px;color:var(--accent);font-weight:700;letter-spacing:1.5px;
+  text-transform:uppercase;margin-bottom:14px;
+}
+.hero-title{font-size:26px;font-weight:900;line-height:1.15;margin-bottom:10px;letter-spacing:-.5px;}
+.hero-title em{color:var(--accent);font-style:normal;}
+.hero-desc{font-size:13px;color:var(--muted2);line-height:1.65;margin-bottom:20px;}
+.stats-row{display:flex;gap:20px;margin-bottom:22px;}
+.stat-item{text-align:center;}
+.stat-num{font-size:18px;font-weight:800;color:var(--accent);}
+.stat-label{font-size:9px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+.btn-primary{
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;border:none;border-radius:14px;
+  padding:14px 24px;font-weight:700;font-size:14px;
+  width:100%;letter-spacing:.3px;transition:opacity .2s;
+}
+.btn-primary:hover{opacity:.9;}
+
+.progress-card{
+  margin:0 16px 16px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:16px 18px;
+}
+.progress-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+.progress-label{font-size:11px;font-weight:700;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+.progress-val{font-size:13px;font-weight:800;color:var(--accent);}
+.progress-bar-bg{background:var(--border);border-radius:20px;height:8px;overflow:hidden;}
+.progress-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:20px;transition:width .5s ease;}
+.progress-days{display:flex;justify-content:space-between;margin-top:8px;font-size:9px;color:var(--muted);letter-spacing:1px;}
+
+.section-title{
+  font-size:10px;font-weight:700;color:var(--muted);
+  letter-spacing:2px;text-transform:uppercase;
+  padding:0 16px;margin-bottom:10px;
+}
+
+.phase-list{padding:0 16px;display:flex;flex-direction:column;gap:10px;margin-bottom:16px;}
+.phase-card{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:16px;
+  border-left:3px solid var(--accent);
+  display:flex;align-items:center;gap:14px;
+  transition:transform .2s,background .2s;cursor:pointer;
+}
+.phase-card:hover{background:var(--surface2);transform:translateX(3px);}
+.phase-icon{
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:20px;flex-shrink:0;
+}
+.phase-info{flex:1;min-width:0;}
+.phase-name{font-size:10px;font-weight:800;letter-spacing:2px;text-transform:uppercase;margin-bottom:3px;}
+.phase-desc{font-size:13px;font-weight:600;color:var(--text);margin-bottom:2px;}
+.phase-sub{font-size:11px;color:var(--muted);}
+.phase-badge{
+  background:var(--border2);border-radius:10px;
+  padding:6px 10px;font-size:12px;font-weight:800;
+  flex-shrink:0;
+}
+
+.quick-actions{padding:0 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px;}
+.quick-btn{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:16px 14px;
+  display:flex;flex-direction:column;gap:8px;
+  transition:background .2s,transform .2s;text-align:left;
+}
+.quick-btn:hover{background:var(--surface2);transform:translateY(-2px);}
+.quick-btn-icon{font-size:22px;}
+.quick-btn-label{font-size:13px;font-weight:700;}
+.quick-btn-sub{font-size:11px;color:var(--muted);}
+
+/* ── DAYS PAGE ── */
+.days-grid{padding:16px;display:flex;flex-wrap:wrap;gap:8px;}
+.day-pill{
+  width:52px;height:52px;border-radius:14px;
+  border:1px solid var(--border);background:var(--surface);
+  color:var(--muted);font-weight:700;font-size:14px;
+  display:flex;align-items:center;justify-content:center;
+  transition:all .2s;position:relative;
+}
+.day-pill.completed{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.3);color:#10B981;}
+.day-pill.active-day{background:rgba(59,130,246,.15);border-color:var(--accent);color:var(--accent);box-shadow:0 0 12px rgba(59,130,246,.2);}
+.day-pill.review{background:rgba(245,158,11,.1);border-color:rgba(245,158,11,.3);color:var(--gold);}
+.day-pill.exam{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.3);color:var(--red);}
+.day-pill:hover{transform:scale(1.08);}
+.day-dot{
+  position:absolute;bottom:5px;left:50%;transform:translateX(-50%);
+  width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.5;
+}
+
+.day-detail{
+  position:fixed;inset:0;z-index:150;
+  display:flex;align-items:flex-end;
+  background:rgba(0,0,0,.75);
+  backdrop-filter:blur(4px);
+}
+.day-detail-inner{
+  background:var(--surface);
+  border-radius:24px 24px 0 0;
+  border:1px solid var(--border2);
+  border-bottom:none;
+  padding:24px 20px 32px;
+  width:100%;max-height:85vh;overflow-y:auto;
+  animation:slideUp .3s ease;
+}
+@keyframes slideUp{from{transform:translateY(40px);opacity:0;}to{transform:translateY(0);opacity:1;}}
+.detail-handle{width:36px;height:4px;background:var(--border2);border-radius:2px;margin:0 auto 20px;}
+.detail-day-num{
+  font-size:11px;font-weight:700;letter-spacing:2px;color:var(--muted);
+  text-transform:uppercase;margin-bottom:4px;
+}
+.detail-topic{font-size:20px;font-weight:800;margin-bottom:14px;line-height:1.25;}
+.detail-section{margin-bottom:16px;}
+.detail-section-title{
+  font-size:10px;font-weight:700;letter-spacing:2px;color:var(--muted);
+  text-transform:uppercase;margin-bottom:8px;
+}
+.words-wrap{display:flex;flex-wrap:wrap;gap:6px;}
+.word-chip{
+  background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.25);
+  border-radius:20px;padding:5px 12px;
+  font-size:12px;color:var(--accent);font-weight:600;font-family:var(--mono);
+}
+.task-box{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:12px;padding:14px;
+  font-size:13px;color:var(--muted2);line-height:1.6;
+}
+.module-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+.module-btn{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:12px;padding:14px 12px;
+  display:flex;align-items:center;gap:8px;
+  font-size:12px;font-weight:600;color:var(--text);
+  transition:background .2s;
+}
+.module-btn:hover{background:var(--border);}
+.module-btn .mi{font-size:20px;}
+
+/* ── VOCAB PAGE ── */
+.vocab-search{
+  margin:16px;padding:12px 16px;
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;display:flex;align-items:center;gap:10px;
+}
+.vocab-search input{
+  background:none;border:none;color:var(--text);font-size:14px;
+  outline:none;flex:1;
+}
+.vocab-search input::placeholder{color:var(--muted);}
+.vocab-section{padding:0 16px;margin-bottom:20px;}
+.vocab-section-hdr{
+  display:flex;align-items:center;gap:10px;margin-bottom:12px;padding-bottom:8px;
+  border-bottom:1px solid var(--border);
+}
+.vocab-section-dot{width:8px;height:8px;border-radius:50%;}
+.vocab-section-name{font-size:12px;font-weight:700;flex:1;}
+.vocab-section-count{font-size:11px;color:var(--muted);}
+.vocab-grid{display:flex;flex-direction:column;gap:6px;}
+.vocab-row{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:12px 14px;
+  display:flex;align-items:center;justify-content:space-between;
+  cursor:pointer;transition:background .2s;
+}
+.vocab-row:hover{background:var(--surface2);}
+.vocab-en{font-size:14px;font-weight:700;font-family:var(--mono);}
+.vocab-uz{font-size:12px;color:var(--muted2);}
+.vocab-star{font-size:16px;transition:transform .2s;}
+.vocab-star:hover{transform:scale(1.3);}
+
+/* ── QUIZ PAGE ── */
+.quiz-controls{
+  margin:16px;display:grid;grid-template-columns:1fr 1fr;gap:8px;
+}
+.quiz-ctrl-btn{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:14px;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  transition:all .2s;
+}
+.quiz-ctrl-btn:hover,.quiz-ctrl-btn.sel{background:rgba(59,130,246,.12);border-color:rgba(59,130,246,.4);}
+.quiz-ctrl-btn.sel .qcb-icon{color:var(--accent);}
+.qcb-icon{font-size:24px;color:var(--muted2);}
+.qcb-label{font-size:12px;font-weight:700;}
+.qcb-sub{font-size:10px;color:var(--muted);}
+
+.quiz-start-btn{
+  margin:0 16px 16px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff;border:none;border-radius:14px;
+  padding:15px;font-weight:700;font-size:15px;width:calc(100% - 32px);
+  letter-spacing:.3px;
+}
+
+/* Active Quiz */
+.quiz-active{padding:16px;display:flex;flex-direction:column;gap:14px;}
+.quiz-meta{display:flex;justify-content:space-between;align-items:center;}
+.quiz-progress-txt{font-size:12px;color:var(--muted);font-weight:600;}
+.quiz-score-badge{
+  background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);
+  color:var(--green);border-radius:20px;padding:4px 12px;
+  font-size:12px;font-weight:700;
+}
+.quiz-bar{background:var(--border);border-radius:20px;height:5px;overflow:hidden;}
+.quiz-bar-fill{height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));border-radius:20px;transition:width .4s ease;}
+.timer-ring{
+  display:flex;align-items:center;gap:6px;
+  font-size:13px;font-weight:700;font-family:var(--mono);
+}
+.timer-ring .tr-icon{font-size:16px;}
+.timer-ring.urgent{color:var(--red);}
+
+.q-card{
+  background:var(--surface);border:1px solid var(--border2);
+  border-radius:20px;padding:22px;
+}
+.q-lang-badge{
+  font-size:9px;font-weight:800;letter-spacing:2px;color:var(--accent);
+  text-transform:uppercase;margin-bottom:10px;
+}
+.q-word{
+  font-size:30px;font-weight:900;color:var(--accent);
+  font-family:var(--mono);letter-spacing:-.5px;margin-bottom:6px;
+  line-height:1.1;
+}
+.q-context{font-size:12px;color:var(--muted);line-height:1.5;}
+
+.options-grid{display:flex;flex-direction:column;gap:8px;}
+.opt-btn{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:14px;padding:15px 18px;
+  display:flex;align-items:center;gap:12px;
+  font-size:14px;font-weight:600;color:var(--text);
+  transition:all .2s;text-align:left;
+}
+.opt-btn:hover:not(:disabled){background:var(--surface2);border-color:var(--border2);transform:translateX(3px);}
+.opt-btn.correct{background:rgba(16,185,129,.1);border-color:var(--green);color:var(--green);}
+.opt-btn.wrong{background:rgba(239,68,68,.1);border-color:var(--red);color:var(--red);}
+.opt-letter{
+  width:28px;height:28px;border-radius:8px;
+  background:var(--border);display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:800;flex-shrink:0;
+  transition:background .2s;
+}
+.opt-btn.correct .opt-letter{background:var(--green);color:#fff;}
+.opt-btn.wrong .opt-letter{background:var(--red);color:#fff;}
+
+.feedback-bar{
+  border-radius:14px;padding:14px 16px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+}
+.feedback-bar.correct-fb{background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);}
+.feedback-bar.wrong-fb{background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);}
+.fb-text{font-size:13px;font-weight:700;}
+.fb-next{
+  background:var(--accent);color:#fff;border:none;border-radius:10px;
+  padding:8px 16px;font-weight:700;font-size:12px;flex-shrink:0;
+}
+
+/* Result */
+.result-screen{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;padding:24px;gap:16px;text-align:center;
+}
+.result-emoji{font-size:60px;line-height:1;margin-bottom:4px;}
+.result-pct{font-size:52px;font-weight:900;color:var(--accent);}
+.result-label{font-size:14px;color:var(--muted2);margin-bottom:8px;}
+.result-stats{
+  display:flex;gap:20px;background:var(--surface);
+  border:1px solid var(--border);border-radius:16px;padding:16px 24px;
+}
+.rs-item{text-align:center;}
+.rs-num{font-size:22px;font-weight:800;}
+.rs-lbl{font-size:10px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;}
+.result-btns{display:flex;gap:10px;width:100%;}
+.btn-outline{
+  flex:1;background:transparent;border:1px solid var(--border2);
+  color:var(--text);border-radius:14px;padding:13px;
+  font-weight:700;font-size:13px;transition:background .2s;
+}
+.btn-outline:hover{background:var(--surface2);}
+
+/* ── LEADERBOARD ── */
+.lb-page{padding:16px;display:flex;flex-direction:column;gap:10px;}
+.lb-header{
+  background:linear-gradient(135deg,#0D1F40,#0A1628);
+  border:1px solid var(--border2);border-radius:18px;
+  padding:20px;text-align:center;margin-bottom:4px;
+}
+.lb-h-title{font-size:11px;font-weight:700;letter-spacing:2px;color:var(--muted);text-transform:uppercase;margin-bottom:6px;}
+.lb-h-num{font-size:28px;font-weight:900;color:var(--accent);}
+.lb-row{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:16px;padding:14px 16px;
+  display:flex;align-items:center;gap:14px;
+  transition:background .2s;
+}
+.lb-row.gold{background:linear-gradient(135deg,rgba(245,158,11,.08),rgba(245,158,11,.04));border-color:rgba(245,158,11,.25);}
+.lb-row.silver{border-color:rgba(148,163,184,.2);}
+.lb-rank{font-size:22px;flex-shrink:0;width:30px;text-align:center;}
+.lb-info{flex:1;}
+.lb-name{font-size:14px;font-weight:700;}
+.lb-sub{font-size:11px;color:var(--muted);}
+.lb-pts{font-size:16px;font-weight:800;color:var(--accent);}
+.lb-you{
+  background:rgba(59,130,246,.06);border:2px dashed rgba(59,130,246,.25);
+  border-radius:16px;padding:18px;text-align:center;color:var(--muted2);font-size:13px;
+}
+
+/* ── MODALS / OVERLAY ── */
+.overlay{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(0,0,0,.8);backdrop-filter:blur(6px);
+  display:flex;align-items:flex-end;
+}
+.overlay.centered{align-items:center;justify-content:center;padding:16px;}
+.sheet{
+  background:var(--surface);border-radius:24px 24px 0 0;
+  border:1px solid var(--border2);border-bottom:none;
+  padding:24px 20px 32px;width:100%;max-height:85vh;overflow-y:auto;
+}
+.sheet-title{font-size:17px;font-weight:800;margin-bottom:20px;}
+.modal-box{
+  background:var(--surface);border-radius:20px;
+  border:1px solid var(--border2);padding:24px;width:100%;
+}
+.modal-title{font-size:16px;font-weight:800;margin-bottom:14px;}
+.modal-btns{display:flex;gap:10px;margin-top:18px;}
+
+.close-btn{
+  position:absolute;top:20px;right:20px;
+  width:32px;height:32px;border-radius:50%;
+  background:var(--surface2);border:1px solid var(--border);
+  color:var(--muted2);font-size:18px;display:flex;align-items:center;justify-content:center;
+}
+
+/* Theme picker */
+.theme-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:4px;}
+.theme-opt{
+  border-radius:14px;padding:14px;border:2px solid var(--border);
+  background:var(--surface2);display:flex;align-items:center;gap:10px;
+  transition:all .2s;cursor:pointer;
+}
+.theme-opt.active,.theme-opt:hover{border-color:var(--accent);}
+.theme-dot{width:18px;height:18px;border-radius:50%;}
+.theme-name{font-size:13px;font-weight:700;}
+
+/* Time mode picker */
+.time-opts{display:flex;flex-direction:column;gap:8px;}
+.time-opt{
+  background:var(--surface2);border:1px solid var(--border);
+  border-radius:14px;padding:14px 16px;
+  display:flex;align-items:center;gap:12px;
+  transition:all .2s;cursor:pointer;
+}
+.time-opt:hover,.time-opt.active{background:rgba(59,130,246,.1);border-color:rgba(59,130,246,.35);}
+.time-opt-icon{font-size:20px;width:28px;text-align:center;}
+.time-opt-info{flex:1;}
+.time-opt-label{font-size:13px;font-weight:700;}
+.time-opt-sub{font-size:11px;color:var(--muted);}
+.time-opt-check{font-size:16px;color:var(--accent);}
+
+/* Toast */
+.toast{
+  position:fixed;bottom:80px;left:50%;transform:translateX(-50%);
+  background:#1E293B;border:1px solid var(--border2);
+  border-radius:12px;padding:10px 18px;
+  font-size:13px;font-weight:600;color:var(--text);
+  z-index:999;white-space:nowrap;
+  animation:toastIn .3s ease,toastOut .3s ease 1.7s forwards;
+}
+@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(10px);}to{opacity:1;transform:translateX(-50%) translateY(0);}}
+@keyframes toastOut{to{opacity:0;transform:translateX(-50%) translateY(10px);}}
+
+/* ── BOTTOM NAV ── */
+.bottom-nav{
+  display:flex;background:var(--surface);
+  border-top:1px solid var(--border);flex-shrink:0;padding-bottom:env(safe-area-inset-bottom);
+}
+.bnav-btn{
+  flex:1;padding:10px 4px 12px;background:none;
+  display:flex;flex-direction:column;align-items:center;gap:3px;
+  color:var(--muted);transition:color .2s;
+  font-size:9px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+}
+.bnav-btn .bi{font-size:20px;transition:transform .2s;}
+.bnav-btn.active{color:var(--accent);}
+.bnav-btn.active .bi{transform:scale(1.1);}
+
+/* Fade in */
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:translateY(0);}}
+.page.active>*{animation:fadeIn .35s ease;}
+
+/* ── SAVED PAGE (reuse vocab styles) ── */
+.empty-state{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  flex:1;padding:40px 20px;text-align:center;gap:12px;color:var(--muted);
+}
+.empty-icon{font-size:48px;opacity:.4;}
+.empty-txt{font-size:14px;}
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- HEADER -->
+  <header class="header">
+    <div>
+      <div class="logo"><span class="blue">Med</span><span class="cyan">English</span> <span style="color:var(--gold);font-size:14px;">50</span></div>
+      <div class="logo-sub">ADTIMANIA Challenge</div>
+    </div>
+    <div class="header-actions">
+      <div class="pos-rel">
+        <button class="icon-btn" onclick="openSaved()">🔖</button>
+        <div class="badge-count" id="saved-badge">0</div>
+      </div>
+      <button class="icon-btn" onclick="openTheme()">🎨</button>
+    </div>
+  </header>
+
+  <!-- NAV TABS -->
+  <nav class="nav-tabs">
+    <button class="nav-tab active" onclick="showPage('home',this)">
+      <span class="tab-icon">🏠</span>Bosh
+    </button>
+    <button class="nav-tab" onclick="showPage('days',this)">
+      <span class="tab-icon">📅</span>Kunlar
+    </button>
+    <button class="nav-tab" onclick="showPage('vocab',this)">
+      <span class="tab-icon">🔤</span>So'zlar
+    </button>
+    <button class="nav-tab" onclick="showPage('quiz',this)">
+      <span class="tab-icon">✏️</span>Test
+    </button>
+    <button class="nav-tab" onclick="showPage('lb',this)">
+      <span class="tab-icon">🏆</span>Reyting
+    </button>
+  </nav>
+
+  <!-- ══ HOME PAGE ══ -->
+  <div class="page active" id="page-home">
+    <div class="home-hero">
+      <div class="hero-tag">🔥 ADTIMANIA · Shaxsiy Rivojlanish Challenge</div>
+      <div class="hero-title">50 kunda <em>Tibbiy Ingliz Tili</em></div>
+      <div class="hero-desc">Inglizcha tibbiy kitoblarni o'qing, YouTube videolarni tushuning va PubMed maqolalarini o'qiydigan darajaga ering.</div>
+      <div class="stats-row">
+        <div class="stat-item"><div class="stat-num">50</div><div class="stat-label">Kun</div></div>
+        <div class="stat-item"><div class="stat-num" style="color:var(--accent2)">500+</div><div class="stat-label">So'zlar</div></div>
+        <div class="stat-item"><div class="stat-num" style="color:var(--gold)">150+</div><div class="stat-label">Testlar</div></div>
+      </div>
+      <button class="btn-primary" onclick="showPage('quiz',document.querySelectorAll('.nav-tab')[3])">Challengeni Boshlash →</button>
+    </div>
+
+    <div class="progress-card">
+      <div class="progress-header">
+        <span class="progress-label">Umumiy Jarayon</span>
+        <span class="progress-val" id="prog-val">7 / 50 kun</span>
+      </div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="prog-bar" style="width:14%"></div></div>
+      <div class="progress-days"><span>BOSHLANDI</span><span>50-KUN 🎓</span></div>
+    </div>
+
+    <div class="section-title">FAZALAR</div>
+    <div class="phase-list">
+      <div class="phase-card" style="border-left-color:#3B82F6" onclick="showPage('days',document.querySelectorAll('.nav-tab')[1])">
+        <div class="phase-icon" style="background:rgba(59,130,246,.1)">📘</div>
+        <div class="phase-info">
+          <div class="phase-name" style="color:#3B82F6">FAZA 1 · ASOS</div>
+          <div class="phase-desc">Tibbiy ingliz asoslari</div>
+          <div class="phase-sub">Tana tizimlari, simptomlar, farmakologiya</div>
+        </div>
+        <div class="phase-badge" style="color:#3B82F6">1–17</div>
+      </div>
+      <div class="phase-card" style="border-left-color:#8B5CF6" onclick="showPage('days',document.querySelectorAll('.nav-tab')[1])">
+        <div class="phase-icon" style="background:rgba(139,92,246,.1)">🏥</div>
+        <div class="phase-info">
+          <div class="phase-name" style="color:#8B5CF6">FAZA 2 · KLINIK</div>
+          <div class="phase-desc">Klinik terminologiya</div>
+          <div class="phase-sub">Tashxis, tahlillar, klinik yo'nalishlar</div>
+        </div>
+        <div class="phase-badge" style="color:#8B5CF6">18–35</div>
+      </div>
+      <div class="phase-card" style="border-left-color:#F59E0B" onclick="showPage('days',document.querySelectorAll('.nav-tab')[1])">
+        <div class="phase-icon" style="background:rgba(245,158,11,.1)">🎓</div>
+        <div class="phase-info">
+          <div class="phase-name" style="color:#F59E0B">FAZA 3 · MUTAXASSIS</div>
+          <div class="phase-desc">Ilmiy maqolalar & videolar</div>
+          <div class="phase-sub">PubMed, YouTube, konferensiya inglizchasi</div>
+        </div>
+        <div class="phase-badge" style="color:#F59E0B">36–50</div>
+      </div>
+    </div>
+
+    <div class="section-title">TEZKOR AMALLAR</div>
+    <div class="quick-actions">
+      <button class="quick-btn" onclick="startQuickQuiz()">
+        <div class="quick-btn-icon">🎲</div>
+        <div class="quick-btn-label">Tasodifiy Test</div>
+        <div class="quick-btn-sub">20 ta savol, yangi tartib</div>
+      </button>
+      <button class="quick-btn" onclick="showPage('vocab',document.querySelectorAll('.nav-tab')[2])">
+        <div class="quick-btn-icon">📚</div>
+        <div class="quick-btn-label">Barcha So'zlar</div>
+        <div class="quick-btn-sub">500+ tibbiy leksika</div>
+      </button>
+      <button class="quick-btn" onclick="openSaved()">
+        <div class="quick-btn-icon">🔖</div>
+        <div class="quick-btn-label">Saqlangan</div>
+        <div class="quick-btn-sub">Belgilangan so'zlar</div>
+      </button>
+      <button class="quick-btn" onclick="showPage('lb',document.querySelectorAll('.nav-tab')[4])">
+        <div class="quick-btn-icon">🏆</div>
+        <div class="quick-btn-label">Reyting</div>
+        <div class="quick-btn-sub">Top o'quvchilar</div>
+      </button>
+    </div>
+  </div>
+
+  <!-- ══ DAYS PAGE ══ -->
+  <div class="page" id="page-days">
+    <div class="days-grid" id="days-grid"></div>
+  </div>
+
+  <!-- ══ VOCAB PAGE ══ -->
+  <div class="page" id="page-vocab">
+    <div class="vocab-search">
+      <span style="font-size:18px;color:var(--muted)">🔍</span>
+      <input type="text" id="vocab-search" placeholder="So'z qidirish..." oninput="filterVocab(this.value)"/>
+    </div>
+    <div id="vocab-content"></div>
+  </div>
+
+  <!-- ══ QUIZ PAGE ══ -->
+  <div class="page" id="page-quiz">
+    <div id="quiz-setup">
+      <div style="padding:16px 16px 10px">
+        <div class="section-title" style="padding:0;margin-bottom:10px">TEST REJIMI</div>
+        <div class="quiz-controls">
+          <button class="quiz-ctrl-btn sel" id="qm-random" onclick="selectMode('random',this)">
+            <span class="qcb-icon">🎲</span>
+            <span class="qcb-label">Tasodifiy</span>
+            <span class="qcb-sub">20 ta savol</span>
+          </button>
+          <button class="quiz-ctrl-btn" id="qm-phase1" onclick="selectMode('phase1',this)">
+            <span class="qcb-icon">📘</span>
+            <span class="qcb-label">Faza 1</span>
+            <span class="qcb-sub">Asosiy so'zlar</span>
+          </button>
+          <button class="quiz-ctrl-btn" id="qm-phase2" onclick="selectMode('phase2',this)">
+            <span class="qcb-icon">🏥</span>
+            <span class="qcb-label">Faza 2</span>
+            <span class="qcb-sub">Klinik</span>
+          </button>
+          <button class="quiz-ctrl-btn" id="qm-phase3" onclick="selectMode('phase3',this)">
+            <span class="qcb-icon">🎓</span>
+            <span class="qcb-label">Faza 3</span>
+            <span class="qcb-sub">Mutaxassis</span>
+          </button>
+          <button class="quiz-ctrl-btn" id="qm-saved" onclick="selectMode('saved',this)">
+            <span class="qcb-icon">🔖</span>
+            <span class="qcb-label">Saqlangan</span>
+            <span class="qcb-sub">Belgiliganlar</span>
+          </button>
+          <button class="quiz-ctrl-btn" id="qm-wrong" onclick="selectMode('wrong',this)">
+            <span class="qcb-icon">🎯</span>
+            <span class="qcb-label">Xatolar</span>
+            <span class="qcb-sub">Takrorlash</span>
+          </button>
+        </div>
+      </div>
+
+      <div style="padding:0 16px 10px">
+        <div class="section-title" style="padding:0;margin-bottom:10px">VAQT REJIMI</div>
+        <div style="display:flex;flex-direction:column;gap:6px;" id="time-opts-list">
+          <div class="time-opt active" onclick="selectTime(0,this)">
+            <span class="time-opt-icon">∞</span>
+            <div class="time-opt-info"><div class="time-opt-label">Vaqtsiz</div><div class="time-opt-sub">Tinch mashq</div></div>
+            <span class="time-opt-check">✓</span>
+          </div>
+          <div class="time-opt" onclick="selectTime(30,this)">
+            <span class="time-opt-icon">⚡</span>
+            <div class="time-opt-info"><div class="time-opt-label">30 son / savol</div><div class="time-opt-sub">Tezkor</div></div>
+            <span class="time-opt-check" style="opacity:0">✓</span>
+          </div>
+          <div class="time-opt" onclick="selectTime(60,this)">
+            <span class="time-opt-icon">⏱</span>
+            <div class="time-opt-info"><div class="time-opt-label">60 son / savol</div><div class="time-opt-sub">Oddiy</div></div>
+            <span class="time-opt-check" style="opacity:0">✓</span>
+          </div>
+          <div class="time-opt" onclick="selectTime(90,this)">
+            <span class="time-opt-icon">🐢</span>
+            <div class="time-opt-info"><div class="time-opt-label">90 son / savol</div><div class="time-opt-sub">Bemalol</div></div>
+            <span class="time-opt-check" style="opacity:0">✓</span>
+          </div>
+        </div>
+      </div>
+
+      <button class="quiz-start-btn" onclick="startQuiz()">🚀 Testni Boshlash</button>
+    </div>
+    <div id="quiz-active" style="display:none"></div>
+  </div>
+
+  <!-- ══ LEADERBOARD PAGE ══ -->
+  <div class="page" id="page-lb">
+    <div class="lb-page" id="lb-content"></div>
+  </div>
+
+  <!-- BOTTOM NAV -->
+  <nav class="bottom-nav">
+    <button class="bnav-btn active" onclick="showPage('home',null,this)"><span class="bi">🏠</span>Bosh</button>
+    <button class="bnav-btn" onclick="showPage('days',null,this)"><span class="bi">📅</span>Kunlar</button>
+    <button class="bnav-btn" onclick="showPage('vocab',null,this)"><span class="bi">🔤</span>So'zlar</button>
+    <button class="bnav-btn" onclick="showPage('quiz',null,this)"><span class="bi">✏️</span>Test</button>
+    <button class="bnav-btn" onclick="showPage('lb',null,this)"><span class="bi">🏆</span>Reyting</button>
+  </nav>
+</div>
+
+<!-- ══ OVERLAYS ══ -->
+<!-- Day Detail -->
+<div class="day-detail" id="day-detail" style="display:none" onclick="closeDayDetail(event)">
+  <div class="day-detail-inner" id="day-detail-inner">
+    <div class="detail-handle"></div>
+    <div id="day-detail-content"></div>
+  </div>
+</div>
+
+<!-- Saved Sheet -->
+<div class="overlay" id="saved-overlay" style="display:none" onclick="closeOverlay('saved-overlay')">
+  <div class="sheet" onclick="e=>e.stopPropagation()">
+    <div class="sheet-title">🔖 Saqlangan So'zlar</div>
+    <div id="saved-content"></div>
+  </div>
+</div>
+
+<!-- Theme Sheet -->
+<div class="overlay" id="theme-overlay" style="display:none" onclick="closeOverlay('theme-overlay')">
+  <div class="sheet" onclick="e=>e.stopPropagation()">
+    <div class="sheet-title">🎨 Mavzu Tanlash</div>
+    <div class="theme-grid">
+      <div class="theme-opt active" onclick="setTheme('blue',this)"><div class="theme-dot" style="background:#3B82F6"></div><span class="theme-name">🌊 Okean</span></div>
+      <div class="theme-opt" onclick="setTheme('teal',this)"><div class="theme-dot" style="background:#14B8A6"></div><span class="theme-name">🌿 Yashil</span></div>
+      <div class="theme-opt" onclick="setTheme('violet',this)"><div class="theme-dot" style="background:#8B5CF6"></div><span class="theme-name">💜 Binafsha</span></div>
+      <div class="theme-opt" onclick="setTheme('rose',this)"><div class="theme-dot" style="background:#F43F5E"></div><span class="theme-name">🌹 Qizil</span></div>
+      <div class="theme-opt" onclick="setTheme('amber',this)"><div class="theme-dot" style="background:#F59E0B"></div><span class="theme-name">🔥 Oltin</span></div>
+    </div>
+    <button class="btn-primary" style="margin-top:16px" onclick="closeOverlay('theme-overlay')">Yopish</button>
+  </div>
+</div>
+
+<script>
+/* ══════════════════════════════════════════
+   DATA
+══════════════════════════════════════════ */
+const VOCAB = [
+  // FAZA 1 — Asosiy
+  {en:"anatomy",uz:"anatomiya",ru:"анатомия",phase:1,context:"Human anatomy is the study of body structure."},
+  {en:"physiology",uz:"fiziologiya",ru:"физиология",phase:1,context:"Physiology studies how body systems function."},
+  {en:"organ",uz:"organ",ru:"орган",phase:1,context:"The heart is a vital organ."},
+  {en:"tissue",uz:"to'qima",ru:"ткань",phase:1,context:"Epithelial tissue lines body surfaces."},
+  {en:"cell",uz:"hujayra",ru:"клетка",phase:1,context:"The cell is the basic unit of life."},
+  {en:"heart",uz:"yurak",ru:"сердце",phase:1,context:"The heart pumps blood throughout the body."},
+  {en:"artery",uz:"arteriya",ru:"артерия",phase:1,context:"Arteries carry oxygenated blood from the heart."},
+  {en:"vein",uz:"vena",ru:"вена",phase:1,context:"Veins return blood to the heart."},
+  {en:"pulse",uz:"puls",ru:"пульс",phase:1,context:"A normal pulse rate is 60–100 bpm."},
+  {en:"blood pressure",uz:"qon bosimi",ru:"кровяное давление",phase:1,context:"Normal blood pressure is 120/80 mmHg."},
+  {en:"lung",uz:"o'pka",ru:"лёгкое",phase:1,context:"The lungs exchange oxygen and carbon dioxide."},
+  {en:"bronchus",uz:"bronx",ru:"бронх",phase:1,context:"The bronchi divide into smaller bronchioles."},
+  {en:"trachea",uz:"traxeya",ru:"трахея",phase:1,context:"The trachea is also called the windpipe."},
+  {en:"inhale",uz:"nafas olish",ru:"вдыхать",phase:1,context:"We inhale oxygen and exhale carbon dioxide."},
+  {en:"exhale",uz:"nafas chiqarish",ru:"выдыхать",phase:1,context:"During exhalation, CO2 leaves the lungs."},
+  {en:"stomach",uz:"oshqozon",ru:"желудок",phase:1,context:"The stomach secretes gastric acid for digestion."},
+  {en:"intestine",uz:"ichak",ru:"кишечник",phase:1,context:"The small intestine absorbs most nutrients."},
+  {en:"liver",uz:"jigar",ru:"печень",phase:1,context:"The liver produces bile for fat digestion."},
+  {en:"pancreas",uz:"me'da osti bezi",ru:"поджелудочная железа",phase:1,context:"The pancreas secretes insulin and digestive enzymes."},
+  {en:"enzyme",uz:"ferment",ru:"фермент",phase:1,context:"Enzymes speed up chemical reactions in the body."},
+  {en:"neuron",uz:"neyron",ru:"нейрон",phase:1,context:"Neurons transmit electrical signals in the nervous system."},
+  {en:"brain",uz:"miya",ru:"мозг",phase:1,context:"The brain is the control center of the body."},
+  {en:"spinal cord",uz:"orqa miya",ru:"спинной мозг",phase:1,context:"The spinal cord relays signals between brain and body."},
+  {en:"reflex",uz:"refleks",ru:"рефлекс",phase:1,context:"A reflex is an involuntary, automatic response."},
+  {en:"synapse",uz:"sinaps",ru:"синапс",phase:1,context:"Synapses are junctions between neurons."},
+  {en:"bone",uz:"suyak",ru:"кость",phase:1,context:"The adult human body has 206 bones."},
+  {en:"joint",uz:"bo'g'im",ru:"сустав",phase:1,context:"Joints allow movement between bones."},
+  {en:"ligament",uz:"boyich",ru:"связка",phase:1,context:"Ligaments connect bone to bone."},
+  {en:"tendon",uz:"pay",ru:"сухожилие",phase:1,context:"Tendons connect muscle to bone."},
+  {en:"fracture",uz:"suyak sinishi",ru:"перелом",phase:1,context:"A fracture is a break or crack in a bone."},
+  {en:"pain",uz:"og'riq",ru:"боль",phase:1,context:"Pain is a warning signal from the body."},
+  {en:"fever",uz:"isitma",ru:"лихорадка",phase:1,context:"Fever is body temperature above 38°C."},
+  {en:"nausea",uz:"ko'ngil aynishi",ru:"тошнота",phase:1,context:"Nausea is a feeling of wanting to vomit."},
+  {en:"fatigue",uz:"charchoq",ru:"усталость",phase:1,context:"Fatigue is extreme tiredness or exhaustion."},
+  {en:"swelling",uz:"shish",ru:"отёк",phase:1,context:"Swelling is caused by fluid accumulation."},
+  {en:"diagnosis",uz:"tashxis",ru:"диагноз",phase:1,context:"A diagnosis identifies the nature of an illness."},
+  {en:"prognosis",uz:"prognoz",ru:"прогноз",phase:1,context:"Prognosis predicts the likely course of a disease."},
+  {en:"biopsy",uz:"biopsiya",ru:"биопсия",phase:1,context:"A biopsy involves removing tissue for examination."},
+  {en:"drug",uz:"dori",ru:"лекарство",phase:1,context:"Drugs are used to treat or prevent disease."},
+  {en:"dose",uz:"doza",ru:"доза",phase:1,context:"The correct dose is critical for effective treatment."},
+  {en:"tablet",uz:"tabletkа",ru:"таблетка",phase:1,context:"Take one tablet twice daily with water."},
+  {en:"injection",uz:"ukol",ru:"укол",phase:1,context:"An injection delivers medicine directly into the body."},
+  {en:"side effect",uz:"yon ta'sir",ru:"побочный эффект",phase:1,context:"Nausea is a common side effect of antibiotics."},
+  {en:"bacteria",uz:"bakteriya",ru:"бактерия",phase:1,context:"Bacteria are single-celled microorganisms."},
+  {en:"virus",uz:"virus",ru:"вирус",phase:1,context:"Viruses require a host cell to reproduce."},
+  {en:"antibiotic",uz:"antibiotik",ru:"антибиотик",phase:1,context:"Antibiotics kill or inhibit bacterial growth."},
+  {en:"vaccine",uz:"emlash / vaksin",ru:"вакцина",phase:1,context:"Vaccines stimulate immune responses to prevent disease."},
+  {en:"immunity",uz:"immunitet",ru:"иммунитет",phase:1,context:"Immunity protects the body against pathogens."},
+  // FAZA 2 — Klinik
+  {en:"palpation",uz:"palpatsiya",ru:"пальпация",phase:2,context:"Palpation involves pressing on the abdomen to feel organs."},
+  {en:"auscultation",uz:"auskultatsiya",ru:"аускультация",phase:2,context:"Auscultation means listening to body sounds with a stethoscope."},
+  {en:"percussion",uz:"perkussiya",ru:"перкуссия",phase:2,context:"Percussion is tapping on the body to assess organs."},
+  {en:"vital signs",uz:"hayotiy ko'rsatkichlar",ru:"жизненные показатели",phase:2,context:"Vital signs include temperature, pulse, BP and respiration."},
+  {en:"CBC",uz:"qon tahlili (umumiy)",ru:"ОАК",phase:2,context:"CBC measures red cells, white cells and platelets."},
+  {en:"hemoglobin",uz:"gemoglobin",ru:"гемоглобин",phase:2,context:"Normal hemoglobin is 12–17 g/dL depending on sex."},
+  {en:"WBC",uz:"oq qon hujayralari",ru:"лейкоциты",phase:2,context:"Elevated WBC often indicates infection or inflammation."},
+  {en:"platelet",uz:"trombotsit",ru:"тромбоцит",phase:2,context:"Platelets are essential for blood clotting."},
+  {en:"glucose",uz:"glyukoza",ru:"глюкоза",phase:2,context:"Fasting blood glucose above 7 mmol/L suggests diabetes."},
+  {en:"X-ray",uz:"rentgen",ru:"рентген",phase:2,context:"X-rays are used to visualize bone and chest pathology."},
+  {en:"MRI",uz:"MRT",ru:"МРТ",phase:2,context:"MRI provides detailed images of soft tissues."},
+  {en:"CT scan",uz:"KT skan",ru:"КТ",phase:2,context:"CT scans are used for rapid evaluation of trauma."},
+  {en:"ultrasound",uz:"ultratovush",ru:"УЗИ",phase:2,context:"Ultrasound uses sound waves to image internal organs."},
+  {en:"ECG",uz:"EKG",ru:"ЭКГ",phase:2,context:"An ECG records the electrical activity of the heart."},
+  {en:"arrhythmia",uz:"aritmiya",ru:"аритмия",phase:2,context:"Arrhythmia is an irregular heart rhythm."},
+  {en:"myocardial",uz:"miokardial",ru:"миокардиальный",phase:2,context:"Myocardial infarction is commonly known as a heart attack."},
+  {en:"infarction",uz:"infarkt",ru:"инфаркт",phase:2,context:"Infarction is tissue death due to lack of blood supply."},
+  {en:"stent",uz:"stent",ru:"стент",phase:2,context:"A stent is placed in a narrowed artery to keep it open."},
+  {en:"pneumonia",uz:"zotiljam",ru:"пневмония",phase:2,context:"Pneumonia is inflammation of the lung tissue."},
+  {en:"asthma",uz:"bronxial astma",ru:"астма",phase:2,context:"Asthma causes reversible airway obstruction and wheezing."},
+  {en:"COPD",uz:"OOSYO",ru:"ХОБЛ",phase:2,context:"COPD is a chronic inflammatory lung disease."},
+  {en:"spirometry",uz:"spirometriya",ru:"спирометрия",phase:2,context:"Spirometry measures lung capacity and airflow."},
+  {en:"hormone",uz:"gormon",ru:"гормон",phase:2,context:"Hormones are chemical messengers in the bloodstream."},
+  {en:"insulin",uz:"insulin",ru:"инсулин",phase:2,context:"Insulin lowers blood glucose by facilitating cell uptake."},
+  {en:"thyroid",uz:"qalqonsimon bez",ru:"щитовидная железа",phase:2,context:"The thyroid regulates metabolism through its hormones."},
+  {en:"diabetes",uz:"qand kasalligi",ru:"диабет",phase:2,context:"Diabetes mellitus is characterized by high blood glucose."},
+  {en:"dialysis",uz:"dializ",ru:"диализ",phase:2,context:"Dialysis filters waste products when kidneys fail."},
+  {en:"creatinine",uz:"kreatinin",ru:"креатинин",phase:2,context:"Elevated creatinine indicates impaired kidney function."},
+  {en:"endoscopy",uz:"endoskopiya",ru:"эндоскопия",phase:2,context:"Endoscopy visualizes the interior of the digestive tract."},
+  {en:"ulcer",uz:"yarа",ru:"язва",phase:2,context:"A peptic ulcer is a sore in the stomach lining."},
+  {en:"hepatitis",uz:"gepatit",ru:"гепатит",phase:2,context:"Hepatitis is inflammation of the liver, often viral."},
+  {en:"stroke",uz:"insult",ru:"инсульт",phase:2,context:"A stroke occurs when blood flow to the brain is disrupted."},
+  {en:"epilepsy",uz:"epilepsiya",ru:"эпилепсия",phase:2,context:"Epilepsy is a neurological disorder with recurrent seizures."},
+  {en:"seizure",uz:"tutqanoq",ru:"судорога",phase:2,context:"A seizure is a sudden burst of electrical activity in the brain."},
+  {en:"arthritis",uz:"artrit",ru:"артрит",phase:2,context:"Arthritis is inflammation of one or more joints."},
+  {en:"prosthesis",uz:"protez",ru:"протез",phase:2,context:"A prosthesis is an artificial device replacing a body part."},
+  {en:"melanoma",uz:"melanoma",ru:"меланома",phase:2,context:"Melanoma is the most dangerous form of skin cancer."},
+  {en:"tumor",uz:"o'sma",ru:"опухоль",phase:2,context:"A tumor is an abnormal mass of tissue."},
+  {en:"malignant",uz:"xavfli",ru:"злокачественный",phase:2,context:"Malignant tumors can invade nearby tissues and metastasize."},
+  {en:"benign",uz:"xavfsiz",ru:"доброкачественный",phase:2,context:"Benign tumors do not spread to other parts of the body."},
+  {en:"chemotherapy",uz:"kimyoterapiya",ru:"химиотерапия",phase:2,context:"Chemotherapy uses drugs to kill rapidly dividing cancer cells."},
+  // FAZA 3 — Mutaxassis
+  {en:"abstract",uz:"annotatsiya",ru:"аннотация",phase:3,context:"The abstract summarizes the key findings of a research paper."},
+  {en:"methodology",uz:"metodologiya",ru:"методология",phase:3,context:"The methodology section describes how the study was conducted."},
+  {en:"results",uz:"natijalar",ru:"результаты",phase:3,context:"The results section presents the data collected in the study."},
+  {en:"conclusion",uz:"xulosa",ru:"заключение",phase:3,context:"The conclusion interprets the significance of the findings."},
+  {en:"hypothesis",uz:"faraz",ru:"гипотеза",phase:3,context:"A hypothesis is a testable prediction about an outcome."},
+  {en:"p-value",uz:"p-qiymat",ru:"p-значение",phase:3,context:"A p-value below 0.05 is considered statistically significant."},
+  {en:"randomized",uz:"tasodifiy tanlangan",ru:"рандомизированный",phase:3,context:"Randomized controlled trials are the gold standard in research."},
+  {en:"control group",uz:"nazorat guruhi",ru:"контрольная группа",phase:3,context:"The control group receives no treatment or a placebo."},
+  {en:"clinical trial",uz:"klinik sinov",ru:"клиническое испытание",phase:3,context:"Clinical trials test new drugs or interventions in humans."},
+  {en:"evidence",uz:"dalil",ru:"доказательство",phase:3,context:"Evidence-based medicine uses the best available research."},
+  {en:"protocol",uz:"protokol",ru:"протокол",phase:3,context:"A clinical protocol specifies the steps of a treatment plan."},
+  {en:"guideline",uz:"qo'llanma",ru:"руководство",phase:3,context:"Clinical guidelines provide recommendations based on evidence."},
+  {en:"meta-analysis",uz:"meta-tahlil",ru:"мета-анализ",phase:3,context:"A meta-analysis combines data from multiple studies."},
+  {en:"incidence",uz:"kasallanish darajasi",ru:"заболеваемость",phase:3,context:"Incidence is the number of new cases in a population."},
+  {en:"prevalence",uz:"tarqalganlik",ru:"распространённость",phase:3,context:"Prevalence is the total number of existing cases."},
+  {en:"pathophysiology",uz:"patofiziologiya",ru:"патофизиология",phase:3,context:"Pathophysiology explains the mechanisms of disease."},
+  {en:"mechanism",uz:"mexanizm",ru:"механизм",phase:3,context:"Understanding the mechanism helps in developing treatments."},
+  {en:"complication",uz:"asorat",ru:"осложнение",phase:3,context:"Uncontrolled diabetes can lead to serious complications."},
+  {en:"intervention",uz:"muolaja",ru:"вмешательство",phase:3,context:"Early intervention improves long-term outcomes."},
+  {en:"outcome",uz:"natija",ru:"исход",phase:3,context:"The primary outcome of the trial was 30-day mortality."},
+];
+
+const CURRICULUM = [
+  {day:1,topic:"Body Systems / Tana tizimlari",words:["anatomy","physiology","organ","tissue","cell"],task:"📖 Read 1 paragraph about the human body in English. Write 5 new words in your notebook.",phase:1},
+  {day:2,topic:"Cardiovascular / Yurak-qon tomir tizimi",words:["heart","artery","vein","pulse","blood pressure"],task:"🎧 Listen to a heart sounds audio. Practice saying each word aloud.",phase:1},
+  {day:3,topic:"Respiratory / Nafas olish tizimi",words:["lung","bronchus","trachea","inhale","exhale"],task:"✍️ Describe the breathing process in English (3–4 sentences).",phase:1},
+  {day:4,topic:"Digestive / Hazm qilish tizimi",words:["stomach","intestine","liver","pancreas","enzyme"],task:"🧩 Match each organ to its function. Draw a simple diagram.",phase:1},
+  {day:5,topic:"Nervous System / Asab tizimi",words:["neuron","brain","spinal cord","reflex","synapse"],task:"✏️ Mini-quiz: 10 questions from days 1–5.",phase:1},
+  {day:6,topic:"Musculoskeletal / Suyak-mushak tizimi",words:["bone","joint","ligament","tendon","fracture"],task:"📌 Label a skeleton diagram using English terms.",phase:1},
+  {day:7,topic:"📋 REVIEW — 1-hafta",words:["All week 1 words"],task:"🔁 Full 20-question review test + speak each word aloud.",phase:1},
+  {day:8,topic:"Symptoms / Kasallik belgilari",words:["pain","fever","nausea","fatigue","swelling"],task:"🗣️ Describe a patient's symptoms in English using today's words.",phase:1},
+  {day:9,topic:"Diagnosis / Tashxis qo'yish",words:["diagnosis","prognosis","biopsy"],task:"📖 Reading: Case study passage. Underline key medical terms.",phase:1},
+  {day:10,topic:"Pharmacology / Farmakologiya",words:["drug","dose","tablet","injection","side effect"],task:"💊 Prescription reading exercise: interpret a sample prescription.",phase:1},
+  {day:11,topic:"Surgery / Jarrohlik",words:["incision","suture","anesthesia","scalpel"],task:"🎧 Listen: Surgery description podcast (3 minutes).",phase:1},
+  {day:12,topic:"Emergency / Favqulodda tibbiyot",words:["emergency","trauma","CPR","ambulance","triage"],task:"🗣️ Roleplay: Emergency department dialogue with a partner.",phase:1},
+  {day:13,topic:"Infection / Yuqumli kasalliklar",words:["bacteria","virus","antibiotic","vaccine","immunity"],task:"📰 Read: Short English article about COVID-19 vaccination.",phase:1},
+  {day:14,topic:"📋 REVIEW — 2-hafta",words:["All week 2 words"],task:"📝 Full 20-question test + listening passage.",phase:1},
+  {day:15,topic:"Pediatrics / Bolalar kasalliklari",words:["newborn","infant","pediatric","milestone"],task:"▶️ Video: Pediatric examination (YouTube, EN subtitles).",phase:1},
+  {day:16,topic:"Oncology / Onkologiya",words:["tumor","malignant","benign","chemotherapy","biopsy"],task:"📖 Reading: Cancer biology — basic concepts.",phase:1},
+  {day:17,topic:"🏆 FAZA 1 IMTIHON",words:["All 85 words"],task:"📝 50-question comprehensive exam covering all Phase 1 content.",phase:1},
+  {day:18,topic:"Patient History / Anamnez olish",words:["history","complaint","onset","duration"],task:"🗣️ Practice doctor-patient dialogue: taking a full history.",phase:2},
+  {day:19,topic:"Physical Exam / Jismoniy ko'rik",words:["palpation","auscultation","percussion","vital signs"],task:"▶️ Video: Full physical examination walkthrough.",phase:2},
+  {day:20,topic:"Lab Results / Laboratoriya tahlillari",words:["CBC","hemoglobin","WBC","platelet","glucose"],task:"🔬 Interpret a sample lab report in English.",phase:2},
+  {day:21,topic:"Radiology / Radiologiya",words:["X-ray","MRI","CT scan","ultrasound"],task:"🖼️ Describe X-ray findings using correct terminology.",phase:2},
+  {day:22,topic:"Cardiology Clinic",words:["ECG","arrhythmia","myocardial","infarction","stent"],task:"📊 ECG reading basics: identify normal and abnormal patterns.",phase:2},
+  {day:23,topic:"Pulmonology Clinic",words:["pneumonia","asthma","COPD","spirometry"],task:"🎧 Listening: Lung sounds — crackles, wheeze, stridor.",phase:2},
+  {day:24,topic:"📋 REVIEW — 3-hafta",words:["Week 3 words"],task:"📝 Full test + 1-paragraph writing about a clinical case.",phase:2},
+  {day:25,topic:"Endocrinology / Endokrinologiya",words:["hormone","insulin","thyroid","diabetes"],task:"📖 Reading: Diabetes management guidelines (EN).",phase:2},
+  {day:26,topic:"Nephrology / Nefrologiya",words:["dialysis","creatinine"],task:"📋 Case study: CKD patient — history, labs, plan.",phase:2},
+  {day:27,topic:"Gastroenterology / Gastroenterologiya",words:["endoscopy","ulcer","hepatitis"],task:"📖 Reading passage: Liver disease overview.",phase:2},
+  {day:28,topic:"Neurology Clinic",words:["stroke","epilepsy","seizure"],task:"🎧 Listen: 10-minute neurology lecture (EN, no subtitles).",phase:2},
+  {day:29,topic:"Orthopedics / Ortopediya",words:["arthritis","prosthesis","fracture"],task:"▶️ Video: Bone fracture types and treatment.",phase:2},
+  {day:30,topic:"Dermatology / Dermatologiya",words:["melanoma","tumor","biopsy"],task:"📖 Skin conditions reading: identify and describe lesions.",phase:2},
+  {day:31,topic:"📋 REVIEW — 4-hafta",words:["Week 4 words"],task:"📝 Comprehensive test + 2-minute speaking exercise.",phase:2},
+  {day:32,topic:"OB/GYN / Akusherlik",words:["pregnancy","trimester","fetus"],task:"📖 Prenatal care reading passage.",phase:2},
+  {day:33,topic:"Psychiatry / Psixiatriya",words:["depression","anxiety","psychosis"],task:"🗣️ Mental health patient dialogue roleplay.",phase:2},
+  {day:34,topic:"Ethics & Consent / Etika",words:["consent","confidentiality","autonomy"],task:"📖 Reading: Medical ethics case studies.",phase:2},
+  {day:35,topic:"🏆 FAZA 2 IMTIHON",words:["All clinical words"],task:"📝 60-question clinical exam — all Phase 2 content.",phase:2},
+  {day:36,topic:"Research Articles / Ilmiy maqolalar",words:["abstract","methodology","results","conclusion","hypothesis"],task:"📰 Read a PubMed abstract. Identify each section.",phase:3},
+  {day:37,topic:"Statistics in Medicine",words:["p-value","randomized","control group","clinical trial"],task:"📊 Interpret a study results table: what does p<0.05 mean?",phase:3},
+  {day:38,topic:"Medical Videos (EN)",words:["evidence","protocol","guideline"],task:"▶️ Watch a 15-minute English medical video. Take notes.",phase:3},
+  {day:39,topic:"Case Presentations",words:["pathophysiology","mechanism","complication"],task:"🗣️ Present a full case in English: CC, HPI, Assessment, Plan.",phase:3},
+  {day:40,topic:"Medical Writing",words:["intervention","outcome","meta-analysis"],task:"✍️ Write a discharge summary in English.",phase:3},
+  {day:41,topic:"Textbook English",words:["incidence","prevalence"],task:"📖 Read a textbook chapter excerpt (Harrison's or similar).",phase:3},
+  {day:42,topic:"📋 REVIEW — 6-hafta",words:["Week 6 words"],task:"📝 Academic English test + writing task.",phase:3},
+  {day:43,topic:"YouTube Medical Videos",words:["pathophysiology","mechanism"],task:"▶️ Watch Osmosis or Kenhub video without subtitles.",phase:3},
+  {day:44,topic:"Medical Podcasts",words:["evidence","guideline"],task:"🎧 Listen: 20-minute medical podcast episode.",phase:3},
+  {day:45,topic:"Conference English",words:["abstract","conclusion"],task:"▶️ Watch a medical conference presentation (TED-Med or similar).",phase:3},
+  {day:46,topic:"Subspecialty Reading",words:["protocol","intervention"],task:"📖 Read a subspecialty article from NEJM or Lancet.",phase:3},
+  {day:47,topic:"Speed Reading",words:["All vocabulary"],task:"⚡ Read a full article in 10 minutes. Write a 3-sentence summary.",phase:3},
+  {day:48,topic:"Listening Mastery",words:["All vocabulary"],task:"🎧 Listen to a 20-minute lecture without any subtitles.",phase:3},
+  {day:49,topic:"📋 TO'LIQ TAKRORLASH",words:["All 500+ words"],task:"📝 Mock exam: 80 questions covering all phases.",phase:3},
+  {day:50,topic:"🎓 YAKUNIY IMTIHON",words:["Everything!"],task:"🏆 Final exam: Read article + Listen to video + Write summary. You did it!",phase:3},
+];
+
+const QUIZ_ALL = [
+  {en:"heart",uz:"yurak",options:["yurak","o'pka","jigar","buyrak"]},
+  {en:"lung",uz:"o'pka",options:["jigar","o'pka","yurak","oshqozon"]},
+  {en:"liver",uz:"jigar",options:["yurak","buyrak","jigar","o'pka"]},
+  {en:"kidney",uz:"buyrak",options:["me'da","buyrak","o'pka","jigar"]},
+  {en:"brain",uz:"miya",options:["yurak","miya","orqa miya","asab"]},
+  {en:"bone",uz:"suyak",options:["mushak","suyak","pay","bo'g'im"]},
+  {en:"diagnosis",uz:"tashxis",options:["tashxis","davolash","prognoz","dori"]},
+  {en:"antibiotic",uz:"antibiotik",options:["vitaminlar","antibiotik","og'riq qoldiruvchi","gormonal"]},
+  {en:"vaccine",uz:"emlash / vaksin",options:["analiz","emlash / vaksin","dori","kapsula"]},
+  {en:"fever",uz:"isitma",options:["og'riq","isitma","charchoq","shish"]},
+  {en:"fracture",uz:"suyak sinishi",options:["suyak sinishi","bo'g'im og'rig'i","mushak og'rig'i","yamoq"]},
+  {en:"symptom",uz:"belgi",options:["tashxis","belgi","davolash","kasallik"]},
+  {en:"neuron",uz:"neyron",options:["qon xujayrasi","neyron","mushak hujayrasi","suyak xujayrasi"]},
+  {en:"artery",uz:"arteriya",options:["vena","kapillyar","arteriya","limfa tomiri"]},
+  {en:"insulin",uz:"insulin",options:["adrenalin","insulin","kortizol","tirosin"]},
+  {en:"ECG",uz:"EKG",options:["EKG","MRT","KT","USI"]},
+  {en:"pneumonia",uz:"zotiljam",options:["bronxit","zotiljam","astma","plevrit"]},
+  {en:"stroke",uz:"insult",options:["infark","insult","epilepsiya","migran"]},
+  {en:"abstract",uz:"annotatsiya",options:["annotatsiya","xulosa","kirish","natijalar"]},
+  {en:"hypothesis",uz:"faraz",options:["faraz","metodologiya","natija","amaliyot"]},
+  {en:"tumor",uz:"o'sma",options:["yamoq","o'sma","shish","jarohat"]},
+  {en:"diabetes",uz:"qand kasalligi",options:["qand kasalligi","gipertenziya","astma","artrit"]},
+  {en:"biopsy",uz:"biopsiya",options:["rentgen","biopsiya","ultratovush","endoskopiya"]},
+  {en:"trachea",uz:"traxeya",options:["bronx","traxeya","qizilo'ngach","hiqildoq"]},
+  {en:"platelet",uz:"trombotsit",options:["eritrotsit","leykotsit","trombotsit","gemoqlobin"]},
+  {en:"prognosis",uz:"prognoz",options:["tashxis","prognoz","asorat","davolash"]},
+  {en:"malignant",uz:"xavfli",options:["xavfsiz","xavfli","o'tkinchi","surunkali"]},
+  {en:"arthritis",uz:"artrit",options:["osteoporoz","artrit","podagra","skolioz"]},
+  {en:"evidence",uz:"dalil",options:["dalil","taxmin","savolnoma","hisobot"]},
+  {en:"outcome",uz:"natija",options:["bosqich","natija","jarayon","usul"]},
+];
+
+/* ══════════════════════════════════════════
+   STATE
+══════════════════════════════════════════ */
+let savedWords = JSON.parse(localStorage.getItem('saved') || '[]');
+let wrongWords = JSON.parse(localStorage.getItem('wrong') || '[]');
+let bestScore  = JSON.parse(localStorage.getItem('best') || '0');
+let userDay    = parseInt(localStorage.getItem('userDay') || '7');
+let currentMode = 'random';
+let currentTime = 0; // seconds, 0=unlimited
+
+let quizQuestions = [];
+let quizIndex = 0;
+let quizScore = 0;
+let quizCorrect = 0;
+let quizTimer = null;
+let timeLeft = 0;
+
+/* ══════════════════════════════════════════
+   NAV
+══════════════════════════════════════════ */
+function showPage(id, navEl, bnavEl) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.bnav-btn').forEach(t => t.classList.remove('active'));
+
+  const tabs = document.querySelectorAll('.nav-tab');
+  const map = {home:0,days:1,vocab:2,quiz:3,lb:4};
+  if(map[id]!==undefined) tabs[map[id]].classList.add('active');
+
+  const bnavs = document.querySelectorAll('.bnav-btn');
+  if(bnavEl) bnavEl.classList.add('active');
+  else if(map[id]!==undefined) bnavs[map[id]].classList.add('active');
+
+  if(id==='days') renderDays();
+  if(id==='vocab') renderVocab();
+  if(id==='lb') renderLB();
+  if(id==='quiz') { resetQuizSetup(); }
+}
+
+/* ══════════════════════════════════════════
+   DAYS
+══════════════════════════════════════════ */
+function renderDays() {
+  const g = document.getElementById('days-grid');
+  g.innerHTML = '';
+  CURRICULUM.forEach(d => {
+    const status = d.day < userDay ? 'completed' : d.day === userDay ? 'active-day' : '';
+    const isReview = d.topic.includes('REVIEW');
+    const isExam = d.topic.includes('IMTIHON') || d.topic.includes('EXAM');
+    let extra = isExam ? 'exam' : isReview ? 'review' : '';
+    const btn = document.createElement('button');
+    btn.className = `day-pill ${status} ${extra}`;
+    btn.innerHTML = d.day < userDay ? '✓' : d.day === userDay ? `<span>${d.day}</span>` : d.day;
+    if(d.day < userDay) btn.innerHTML += `<span class="day-dot"></span>`;
+    btn.onclick = () => openDayDetail(d);
+    g.appendChild(btn);
+  });
+}
+
+function openDayDetail(d) {
+  const phaseColors = {1:'#3B82F6',2:'#8B5CF6',3:'#F59E0B'};
+  const c = phaseColors[d.phase] || '#3B82F6';
+  const wordsFiltered = VOCAB.filter(v => d.words.includes(v.en));
+  const wordChips = d.words.map(w=>`<span class="word-chip">${w}</span>`).join('');
+  document.getElementById('day-detail-content').innerHTML = `
+    <div class="detail-day-num" style="color:${c}">KUN ${d.day} · FAZA ${d.phase}</div>
+    <div class="detail-topic">${d.topic}</div>
+    <div class="detail-section">
+      <div class="detail-section-title">BUGUNGI SO'ZLAR</div>
+      <div class="words-wrap">${wordChips}</div>
+    </div>
+    <div class="detail-section">
+      <div class="detail-section-title">VAZIFA</div>
+      <div class="task-box">${d.task}</div>
+    </div>
+    <div class="detail-section">
+      <div class="detail-section-title">MODULLAR</div>
+      <div class="module-grid">
+        <button class="module-btn" onclick="showPage('quiz',document.querySelectorAll('.nav-tab')[3]);closeDayDetailDirect();"><span class="mi">🎧</span>Listening</button>
+        <button class="module-btn" onclick="closeDayDetailDirect();"><span class="mi">📖</span>Reading</button>
+        <button class="module-btn" onclick="showPage('quiz',document.querySelectorAll('.nav-tab')[3]);closeDayDetailDirect();"><span class="mi">✏️</span>Test</button>
+        <button class="module-btn" onclick="closeDayDetailDirect();"><span class="mi">▶️</span>Video</button>
+      </div>
+    </div>
+    ${d.day === userDay ? `<button class="btn-primary" style="margin-top:4px" onclick="markComplete(${d.day})">✅ Bajarildi — Keyingi kunga o'tish</button>` : ''}
+  `;
+  document.getElementById('day-detail').style.display = 'flex';
+}
+
+function closeDayDetail(e) {
+  if(e && e.target !== document.getElementById('day-detail')) return;
+  document.getElementById('day-detail').style.display = 'none';
+}
+function closeDayDetailDirect() {
+  document.getElementById('day-detail').style.display = 'none';
+}
+
+function markComplete(day) {
+  if(day === userDay && userDay < 50) {
+    userDay++;
+    localStorage.setItem('userDay', userDay);
+    document.getElementById('prog-val').textContent = userDay + ' / 50 kun';
+    document.getElementById('prog-bar').style.width = ((userDay/50)*100) + '%';
+    closeDayDetailDirect();
+    showToast('✅ ' + day + '-kun bajarildi! ' + userDay + '-kun boshlandi.');
+    renderDays();
+  }
+}
+
+/* ══════════════════════════════════════════
+   VOCAB
+══════════════════════════════════════════ */
+function renderVocab(filter='') {
+  const fl = filter.toLowerCase();
+  const sections = [
+    {phase:1,label:'📘 FAZA 1 — Asosiy Tibbiy So'zlar',color:'#3B82F6'},
+    {phase:2,label:'🏥 FAZA 2 — Klinik Terminologiya',color:'#8B5CF6'},
+    {phase:3,label:'🎓 FAZA 3 — Ilmiy & Mutaxassis',color:'#F59E0B'},
+  ];
+  let html = '';
+  sections.forEach(sec => {
+    const words = VOCAB.filter(v => v.phase===sec.phase && (!fl || v.en.includes(fl)||v.uz.includes(fl)||v.ru.includes(fl)));
+    if(!words.length) return;
+    html += `<div class="vocab-section">
+      <div class="vocab-section-hdr">
+        <div class="vocab-section-dot" style="background:${sec.color}"></div>
+        <div class="vocab-section-name" style="color:${sec.color}">${sec.label}</div>
+        <div class="vocab-section-count">${words.length} ta</div>
+      </div>
+      <div class="vocab-grid">`;
+    words.forEach(v => {
+      const saved = savedWords.includes(v.en);
+      html += `<div class="vocab-row" onclick="toggleSave('${v.en}',this)">
+        <div>
+          <div class="vocab-en">${v.en}</div>
+          <div class="vocab-uz">${v.uz} · <span style="color:var(--muted)">${v.ru}</span></div>
+        </div>
+        <span class="vocab-star" data-word="${v.en}">${saved?'🔖':'☆'}</span>
+      </div>`;
+    });
+    html += `</div></div>`;
+  });
+  document.getElementById('vocab-content').innerHTML = html || '<div class="empty-state"><div class="empty-icon">🔍</div><div class="empty-txt">Hech narsa topilmadi</div></div>';
+}
+
+function filterVocab(val){ renderVocab(val); }
+
+function toggleSave(en, row) {
+  const idx = savedWords.indexOf(en);
+  if(idx>=0){ savedWords.splice(idx,1); }
+  else { savedWords.push(en); }
+  localStorage.setItem('saved', JSON.stringify(savedWords));
+  updateSavedBadge();
+  const star = row ? row.querySelector('.vocab-star') : document.querySelector(`[data-word="${en}"]`);
+  if(star) star.textContent = savedWords.includes(en) ? '🔖' : '☆';
+  showToast(savedWords.includes(en) ? '🔖 Saqlandi' : '✕ O\'chirildi');
+}
+
+function updateSavedBadge(){
+  document.getElementById('saved-badge').textContent = savedWords.length;
+}
+
+/* ══════════════════════════════════════════
+   QUIZ
+══════════════════════════════════════════ */
+function selectMode(mode, btn) {
+  currentMode = mode;
+  document.querySelectorAll('.quiz-ctrl-btn').forEach(b => b.classList.remove('sel'));
+  btn.classList.add('sel');
+}
+
+function selectTime(sec, opt) {
+  currentTime = sec;
+  document.querySelectorAll('.time-opt').forEach(o => {
+    o.classList.remove('active');
+    o.querySelector('.time-opt-check').style.opacity = '0';
+  });
+  opt.classList.add('active');
+  opt.querySelector('.time-opt-check').style.opacity = '1';
+}
+
+function resetQuizSetup(){
+  document.getElementById('quiz-setup').style.display='block';
+  document.getElementById('quiz-active').style.display='none';
+}
+
+function startQuickQuiz(){
+  currentMode='random';
+  showPage('quiz',document.querySelectorAll('.nav-tab')[3]);
+  startQuiz();
+}
+
+function startQuiz() {
+  let pool = [];
+  if(currentMode==='random') pool = shuffle([...QUIZ_ALL]).slice(0,20);
+  else if(currentMode==='phase1') pool = shuffle(QUIZ_ALL.filter(q=>VOCAB.find(v=>v.en===q.en&&v.phase===1))).slice(0,20);
+  else if(currentMode==='phase2') pool = shuffle(QUIZ_ALL.filter(q=>VOCAB.find(v=>v.en===q.en&&v.phase===2))).slice(0,20);
+  else if(currentMode==='phase3') pool = shuffle(QUIZ_ALL.filter(q=>VOCAB.find(v=>v.en===q.en&&v.phase===3))).slice(0,20);
+  else if(currentMode==='saved') pool = shuffle(QUIZ_ALL.filter(q=>savedWords.includes(q.en)));
+  else if(currentMode==='wrong') pool = shuffle(QUIZ_ALL.filter(q=>wrongWords.includes(q.en)));
+
+  if(!pool.length){ showToast('⚠️ Bu rejimda savol yo\'q'); return; }
+
+  quizQuestions = pool;
+  quizIndex = 0;
+  quizScore = 0;
+  quizCorrect = 0;
+
+  document.getElementById('quiz-setup').style.display='none';
+  document.getElementById('quiz-active').style.display='block';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  if(quizIndex >= quizQuestions.length){ showResult(); return; }
+  const q = quizQuestions[quizIndex];
+  const opts = shuffle([q.uz, ...getWrongOptions(q)]).slice(0,4);
+  const correctIdx = opts.indexOf(q.uz);
+  const pct = ((quizIndex)/quizQuestions.length*100).toFixed(0);
+  const vdata = VOCAB.find(v=>v.en===q.en);
+
+  let timerHtml = currentTime > 0 ? `<div class="timer-ring" id="timer-display"><span class="tr-icon">⏱</span><span id="timer-txt">${currentTime}</span></div>` : '';
+
+  document.getElementById('quiz-active').innerHTML = `
+    <div class="quiz-active">
+      <div class="quiz-meta">
+        <span class="quiz-progress-txt">${quizIndex+1} / ${quizQuestions.length}</span>
+        ${timerHtml}
+        <span class="quiz-score-badge">+${quizScore}</span>
+      </div>
+      <div class="quiz-bar"><div class="quiz-bar-fill" style="width:${pct}%"></div></div>
+      <div class="q-card">
+        <div class="q-lang-badge">🇬🇧 INGLIZ TILIDA — O'ZBEK TILIGA TARJIMA QILING</div>
+        <div class="q-word">${q.en}</div>
+        ${vdata ? `<div class="q-context">${vdata.context}</div>` : ''}
+      </div>
+      <div class="options-grid">
+        ${opts.map((o,i)=>`
+          <button class="opt-btn" onclick="answer(${i},${correctIdx},this,'${q.en}')">
+            <span class="opt-letter">${'ABCD'[i]}</span>${o}
+          </button>`).join('')}
+      </div>
+      <div id="feedback-area"></div>
+    </div>`;
+
+  if(currentTime > 0) startTimer();
+}
+
+function startTimer() {
+  timeLeft = currentTime;
+  clearInterval(quizTimer);
+  quizTimer = setInterval(()=>{
+    timeLeft--;
+    const el = document.getElementById('timer-txt');
+    const ring = document.getElementById('timer-display');
+    if(el) el.textContent = timeLeft;
+    if(ring && timeLeft <= 5) ring.classList.add('urgent');
+    if(timeLeft <= 0) {
+      clearInterval(quizTimer);
+      timeoutQ();
+    }
+  },1000);
+}
+
+function timeoutQ() {
+  const q = quizQuestions[quizIndex];
+  const opts = document.querySelectorAll('.opt-btn');
+  opts.forEach((btn,i) => { btn.disabled = true; });
+  wrongWords = [...new Set([...wrongWords, q.en])];
+  localStorage.setItem('wrong', JSON.stringify(wrongWords));
+  document.getElementById('feedback-area').innerHTML = `
+    <div class="feedback-bar wrong-fb">
+      <div><div class="fb-text" style="color:var(--red)">⏰ Vaqt tugadi!</div><div style="font-size:12px;color:var(--muted2);margin-top:2px">To'g'ri: ${q.uz}</div></div>
+      <button class="fb-next" onclick="nextQ()">Keyingi →</button>
+    </div>`;
+}
+
+function answer(chosen, correct, btn, word) {
+  clearInterval(quizTimer);
+  const opts = document.querySelectorAll('.opt-btn');
+  opts.forEach(b => b.disabled = true);
+  const isCorrect = chosen === correct;
+  if(isCorrect){ quizScore += 10; quizCorrect++; }
+  else {
+    wrongWords = [...new Set([...wrongWords, word])];
+    localStorage.setItem('wrong', JSON.stringify(wrongWords));
+  }
+  opts[correct].classList.add('correct');
+  if(!isCorrect) btn.classList.add('wrong');
+
+  const fb = document.getElementById('feedback-area');
+  if(isCorrect){
+    fb.innerHTML = `<div class="feedback-bar correct-fb"><div class="fb-text" style="color:var(--green)">✅ To'g'ri! +10 ball</div><button class="fb-next" onclick="nextQ()">Keyingi →</button></div>`;
+  } else {
+    const q = quizQuestions[quizIndex];
+    fb.innerHTML = `<div class="feedback-bar wrong-fb"><div><div class="fb-text" style="color:var(--red)">❌ Xato!</div><div style="font-size:12px;color:var(--muted2);margin-top:2px">To'g'ri: ${q.uz}</div></div><button class="fb-next" onclick="nextQ()">Keyingi →</button></div>`;
+  }
+}
+
+function nextQ() {
+  quizIndex++;
+  renderQuestion();
+}
+
+function showResult() {
+  const total = quizQuestions.length;
+  const pct = Math.round((quizCorrect/total)*100);
+  if(quizScore > bestScore){ bestScore = quizScore; localStorage.setItem('best', bestScore); }
+  const emoji = pct>=90?'🏆':pct>=70?'⭐':pct>=50?'👍':'💪';
+  const msg = pct>=90?'Ajoyib natija!':pct>=70?'Zo\'r ketdi!':pct>=50?'Yaxshi, davom eting!':'Ko\'proq mashq kerak!';
+  document.getElementById('quiz-active').innerHTML = `
+    <div class="result-screen">
+      <div class="result-emoji">${emoji}</div>
+      <div class="result-pct">${pct}%</div>
+      <div class="result-label">${msg}</div>
+      <div class="result-stats">
+        <div class="rs-item"><div class="rs-num" style="color:var(--green)">${quizCorrect}</div><div class="rs-lbl">To'g'ri</div></div>
+        <div class="rs-item"><div class="rs-num" style="color:var(--red)">${total-quizCorrect}</div><div class="rs-lbl">Xato</div></div>
+        <div class="rs-item"><div class="rs-num" style="color:var(--accent)">${quizScore}</div><div class="rs-lbl">Ball</div></div>
+      </div>
+      <div class="result-btns">
+        <button class="btn-outline" onclick="resetQuizSetup()">← Orqaga</button>
+        <button class="btn-primary" style="flex:1" onclick="startQuiz()">🔁 Qayta</button>
+      </div>
+    </div>`;
+}
+
+/* ══════════════════════════════════════════
+   LEADERBOARD
+══════════════════════════════════════════ */
+function renderLB() {
+  const players = [
+    {rank:1,name:'Dilnoza S.',pts:4820,badge:'🥇',sub:'50 kun · 98%',gold:true},
+    {rank:2,name:'Jasur M.',pts:4650,badge:'🥈',sub:'48 kun · 94%',silver:true},
+    {rank:3,name:'Aziza K.',pts:4410,badge:'🥉',sub:'46 kun · 91%'},
+    {rank:4,name:'Sardor T.',pts:3990,badge:'⭐',sub:'44 kun · 87%'},
+    {rank:5,name:'Nodira U.',pts:3720,badge:'⭐',sub:'42 kun · 83%'},
+    {rank:6,name:'Bobur H.',pts:3450,badge:'⭐',sub:'40 kun · 79%'},
+    {rank:7,name:'Malika R.',pts:3200,badge:'⭐',sub:'38 kun · 76%'},
+  ];
+  let html = `
+    <div class="lb-header">
+      <div class="lb-h-title">CHALLENGE REYTINGI</div>
+      <div class="lb-h-num">🏆 MedEnglish 50</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:4px">ADTIMANIA · Faol ishtirokchilar</div>
+    </div>`;
+  players.forEach(p => {
+    html += `<div class="lb-row${p.gold?' gold':p.silver?' silver':''}">
+      <div class="lb-rank">${p.badge}</div>
+      <div class="lb-info"><div class="lb-name">${p.name}</div><div class="lb-sub">${p.sub}</div></div>
+      <div class="lb-pts">${p.pts.toLocaleString()}</div>
+    </div>`;
+  });
+  html += `<div class="lb-you">
+    <div style="font-size:22px;margin-bottom:6px">👤</div>
+    <div>Challengega qo'shiling va reyting ro'yxatiga kiring!</div>
+    <button class="btn-primary" style="margin-top:12px;padding:12px" onclick="showToast('🔥 Challenge boshlandi!')">Boshlash →</button>
+  </div>`;
+  document.getElementById('lb-content').innerHTML = html;
+}
+
+/* ══════════════════════════════════════════
+   OVERLAYS
+══════════════════════════════════════════ */
+function openSaved() {
+  const content = document.getElementById('saved-content');
+  if(!savedWords.length){
+    content.innerHTML = '<div class="empty-state"><div class="empty-icon">🔖</div><div class="empty-txt">Hali saqlangan so\'z yo\'q.<br/>So\'zlar sahifasida ☆ bosing.</div></div>';
+  } else {
+    const words = VOCAB.filter(v=>savedWords.includes(v.en));
+    content.innerHTML = `<div class="vocab-grid">${words.map(v=>`
+      <div class="vocab-row" onclick="toggleSave('${v.en}',this)">
+        <div><div class="vocab-en">${v.en}</div><div class="vocab-uz">${v.uz}</div></div>
+        <span class="vocab-star" data-word="${v.en}">🔖</span>
+      </div>`).join('')}</div>
+      <button class="btn-outline" style="margin-top:12px;width:100%" onclick="closeOverlay('saved-overlay')">Yopish</button>`;
+  }
+  document.getElementById('saved-overlay').style.display='flex';
+}
+function openTheme(){ document.getElementById('theme-overlay').style.display='flex'; }
+function closeOverlay(id){ document.getElementById(id).style.display='none'; }
+
+/* ══════════════════════════════════════════
+   THEME
+══════════════════════════════════════════ */
+function setTheme(name, el) {
+  document.querySelectorAll('.theme-opt').forEach(o=>o.classList.remove('active'));
+  el.classList.add('active');
+  const r = document.documentElement;
+  const themes = {
+    blue: {a:'#3B82F6',a2:'#06B6D4'},
+    teal: {a:'#14B8A6',a2:'#06B6D4'},
+    violet: {a:'#8B5CF6',a2:'#A78BFA'},
+    rose: {a:'#F43F5E',a2:'#FB7185'},
+    amber: {a:'#F59E0B',a2:'#FBBF24'},
+  };
+  const t = themes[name]||themes.blue;
+  r.style.setProperty('--accent', t.a);
+  r.style.setProperty('--accent2', t.a2);
+  localStorage.setItem('theme', name);
+  showToast('🎨 Mavzu o\'zgartirildi');
+}
+
+/* ══════════════════════════════════════════
+   HELPERS
+══════════════════════════════════════════ */
+function shuffle(arr){ return arr.sort(()=>Math.random()-.5); }
+
+function getWrongOptions(q) {
+  return shuffle(QUIZ_ALL.filter(w=>w.en!==q.en)).slice(0,3).map(w=>w.uz);
+}
+
+function showToast(msg) {
+  const old = document.querySelector('.toast');
+  if(old) old.remove();
+  const t = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg;
+  document.body.appendChild(t);
+  setTimeout(()=>t.remove(), 2200);
+}
+
+/* ══════════════════════════════════════════
+   INIT
+══════════════════════════════════════════ */
+(function init(){
+  updateSavedBadge();
+  document.getElementById('prog-val').textContent = userDay + ' / 50 kun';
+  document.getElementById('prog-bar').style.width = ((userDay/50)*100)+'%';
+
+  const saved = localStorage.getItem('theme');
+  if(saved) {
+    const el = document.querySelector('.theme-opt');
+    if(el) setTheme(saved, el);
+  }
+
+  // Close overlays on backdrop click
+  ['saved-overlay','theme-overlay'].forEach(id=>{
+    document.getElementById(id).addEventListener('click', function(e){
+      if(e.target===this) closeOverlay(id);
+    });
+  });
+})();
+</script>
+</body>
+</html>
