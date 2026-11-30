@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="uz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f8fa">
+  <meta name="description" content="Personal productivity dashboard for IELTS, USMLE and ADTI.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <title>My Daily System</title>
+  <style>
+    :root{--bg:#f6f7f9;--panel:#fff;--ink:#18212f;--muted:#778292;--line:#e8ebef;--soft:#f0f3f6;--accent:#326b59;--accent2:#e7f1ec;--blue:#55799c;--shadow:0 8px 28px rgba(22,34,48,.045);--radius:18px}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}.app{max-width:1180px;margin:auto;padding:22px 24px 90px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:25px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:#203d34;color:#fff;display:grid;place-items:center;font-weight:800;letter-spacing:-1px}.brand h1{font-size:18px;margin:0;letter-spacing:-.4px}.brand p{margin:2px 0 0;color:var(--muted);font-size:12px}.today{color:var(--muted);font-size:13px}
+    .layout{display:grid;grid-template-columns:220px minmax(0,1fr);gap:22px}.sidebar{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:12px;height:max-content;position:sticky;top:16px;box-shadow:var(--shadow)}
+    .nav{width:100%;display:flex;gap:11px;align-items:center;text-align:left;border:0;background:transparent;padding:12px;border-radius:12px;color:#697586;margin:2px 0}.nav.active{background:var(--accent2);color:var(--accent);font-weight:650}.nav span:first-child{width:20px;text-align:center}
+    main{min-width:0}.pagehead{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin:0 0 18px}.pagehead h2{font-size:25px;letter-spacing:-.8px;margin:0}.pagehead p{color:var(--muted);margin:5px 0 0;font-size:13px}
+    .grid{display:grid;gap:14px}.stats{grid-template-columns:repeat(4,minmax(0,1fr));margin-bottom:15px}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);min-width:0}.stat-label{font-size:12px;color:var(--muted)}.stat-value{font-size:27px;font-weight:750;letter-spacing:-1px;margin:6px 0}.stat-foot{font-size:11px;color:var(--muted)}
+    .two{grid-template-columns:1.25fr .85fr}.three{grid-template-columns:repeat(3,1fr)}.card h3{font-size:15px;margin:0 0 14px}.progress{height:8px;border-radius:99px;background:#edf0f2;overflow:hidden}.progress>i{display:block;height:100%;background:var(--accent);border-radius:99px;width:0}
+    .task{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:1px solid #f0f2f4}.task:last-child{border:0}.task input{accent-color:var(--accent);width:17px;height:17px}.task-main{flex:1;min-width:0}.task-title{font-size:13px;font-weight:600}.task-title.done{text-decoration:line-through;color:#98a1ac}.task-sub{font-size:11px;color:var(--muted);margin-top:2px}.pill{font-size:10px;padding:4px 8px;border-radius:99px;background:#f0f2f4;color:#677384;white-space:nowrap}.pill.done{background:#e7f1ec;color:#326b59}
+    .btn{border:1px solid var(--line);background:#fff;border-radius:11px;padding:9px 12px;color:var(--ink);font-size:12px;font-weight:650}.btn.primary{background:var(--accent);color:#fff;border-color:var(--accent)}.btn.small{padding:6px 9px}.btnrow{display:flex;gap:8px;flex-wrap:wrap}.muted{color:var(--muted)}.empty{color:var(--muted);font-size:13px;padding:18px 0}
+    .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}.day{border:1px solid var(--line);border-radius:13px;padding:10px 8px;background:#fff;min-height:100px}.day strong{font-size:12px}.day small{display:block;color:var(--muted);font-size:10px;margin:4px 0 8px}.day div{font-size:10px;color:#526171;margin:5px 0;line-height:1.3}.day.off{background:#fafbfc}
+    .unit{border:1px solid var(--line);border-radius:13px;padding:13px;margin-bottom:9px}.unit-top{display:flex;justify-content:space-between;gap:10px;align-items:center}.unit-title{font-size:13px;font-weight:700}.unit-meta{font-size:11px;color:var(--muted)}.lessons{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}.lesson{border:1px solid var(--line);background:#fff;color:#6b7582;border-radius:8px;padding:6px 8px;font-size:10px}.lesson.done{background:#e7f1ec;border-color:#d6e8df;color:#326b59}.lesson.review{background:#edf3fa;border-color:#dbe6f1;color:#456987}
+    .field{display:grid;gap:5px;margin:10px 0}.field label{font-size:11px;color:var(--muted)}.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:10px;padding:10px;background:#fff;color:var(--ink);width:100%}
+    .subject{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid #f0f2f4}.subject:last-child{border:0}.subject strong{font-size:13px}.subject span{font-size:11px;color:var(--muted)}
+    .checkgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.checkitem{display:flex;align-items:center;gap:9px;background:#fafbfc;border:1px solid var(--line);border-radius:11px;padding:11px;font-size:12px}.checkitem input{accent-color:var(--accent)}
+    .hidden{display:none!important}.notice{background:#f4f7f5;border:1px solid #e3ece6;border-radius:12px;padding:12px;color:#53695f;font-size:12px;margin-top:12px}
+    .bottomnav{display:none}.foot{font-size:11px;color:#98a1ac;text-align:center;margin:25px 0 0}
+    @media(max-width:800px){.app{padding:17px 14px 90px}.layout{display:block}.sidebar{display:none}.stats{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}.three{grid-template-columns:1fr}.week{grid-template-columns:repeat(2,minmax(0,1fr))}.bottomnav{display:flex;position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:8px 6px calc(8px + env(safe-area-inset-bottom));justify-content:space-around;z-index:5}.bottomnav .nav{display:grid;gap:2px;justify-items:center;text-align:center;padding:7px 5px;margin:0;font-size:9px;flex:1}.bottomnav .nav span:first-child{font-size:17px;width:auto}.pagehead h2{font-size:22px}.today{display:none}}
+    @media(min-width:801px){.bottomnav{display:none}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand"><div class="logo">M</div><div><h1>MY DAILY SYSTEM</h1><p>Study with intention. Track with honesty.</p></div></div>
+    <div class="today" id="todayLabel"></div>
+  </header>
+  <div class="layout">
+    <aside class="sidebar" id="sideNav"></aside>
+    <main>
+      <section id="dashboard" class="view">
+        <div class="pagehead"><div><h2>Dashboard</h2><p>Bugungi rejang va haqiqiy progress.</p></div><button class="btn" id="resetDay">Bugungi belgilashlarni tozalash</button></div>
+        <div class="grid stats">
+          <div class="card"><div class="stat-label">Bugungi progress</div><div class="stat-value" id="todayPct">0%</div><div class="progress"><i id="todayBar"></i></div></div>
+          <div class="card"><div class="stat-label">USMLE darslari</div><div class="stat-value" id="usmleCount">0/186</div><div class="stat-foot">Maqsad: 6 dars / hafta</div></div>
+          <div class="card"><div class="stat-label">IELTS haftalik mashqlar</div><div class="stat-value" id="ieltsCount">0/11</div><div class="stat-foot">Listening, Reading, Writing, Speaking</div></div>
+          <div class="card"><div class="stat-label">ADTI fanlari</div><div class="stat-value" id="adtiCount">0/5</div><div class="stat-foot">Haftalik takrorlash kuzatuvi</div></div>
+        </div>
+        <div class="grid two">
+          <div class="card"><h3>Bugungi vazifalar</h3><div id="todayTasks"></div><div class="notice">Vazifani bajarganingdan keyin belgila. Rejada turgani bajarilgan degani emas.</div></div>
+          <div class="card"><h3>Haftalik yo‘nalishlar</h3><div id="focusBars"></div><div class="btnrow" style="margin-top:15px"><button class="btn primary" data-go="schedule">Haftalik jadval</button><button class="btn" data-go="statistics">Hisobot</button></div></div>
+        </div>
+        <div class="card" style="margin-top:14px"><h3>Hafta ko‘rinishi</h3><div class="week" id="weekPreview"></div></div>
+      </section>
+
+      <section id="schedule" class="view hidden">
+        <div class="pagehead"><div><h2>Weekly Schedule</h2><p>Asosiy dars jadvali. Yakshanba — o‘qishsiz kun.</p></div></div>
+        <div class="card"><div class="week" id="fullWeek"></div><div class="notice">Darsdan tashqari mustaqil o‘qish bloklarini o‘zingning real yo‘l vaqting hamda energiyangga qarab joylashtir. Jadvalda ko‘rsatilgan vaqtlar hozircha shablon.</div></div>
+      </section>
+
+      <section id="usmle" class="view hidden">
+        <div class="pagehead"><div><h2>USMLE Tracker</h2><p>186 dars · Kuniga bitta dars · Dushanba–Shanba</p></div><span class="pill" id="usmleProgress">0% complete</span></div>
+        <div class="card" style="margin-bottom:14px"><div class="unit-top"><strong>Umumiy kurs progressi</strong><strong id="usmleFraction">0 / 186</strong></div><div class="progress" style="margin-top:10px"><i id="usmleBar"></i></div><p class="muted" style="font-size:11px;margin:9px 0 0">Dars holatini almashtirish uchun raqam ustiga bosing: Not started → Completed → Reviewed.</p></div>
+        <div id="units"></div>
+      </section>
+
+      <section id="ielts" class="view hidden">
+        <div class="pagehead"><div><h2>IELTS Tracker</h2><p>Haftalik mashqlarni belgilab bor. Maqsad — barqaror B2 dan 7.0+ tomon.</p></div><button class="btn" id="clearIelts">Haftani yangilash</button></div>
+        <div class="grid two">
+          <div class="card"><h3>Weekly practice checklist</h3><div id="ieltsChecks" class="checkgrid"></div><div class="notice">Checklist mashqlar sonini kuzatadi. Writing va Speaking sifatini alohida baholash ham kerak.</div></div>
+          <div class="card"><h3>IELTS natijalari</h3>
+            <div class="field"><label>Listening (to‘g‘ri javob / 40)</label><input id="listeningScore" type="number" min="0" max="40" placeholder="Masalan, 27"></div>
+            <div class="field"><label>Reading (to‘g‘ri javob / 40)</label><input id="readingScore" type="number" min="0" max="40" placeholder="Masalan, 25"></div>
+            <div class="field"><label>Writing — taxminiy band</label><input id="writingBand" type="number" min="0" max="9" step=".5" placeholder="Masalan, 6"></div>
+            <div class="field"><label>Speaking — taxminiy band</label><input id="speakingBand" type="number" min="0" max="9" step=".5" placeholder="Masalan, 6"></div>
+            <button class="btn primary" id="saveIeltsScores">Natijalarni saqlash</button><p class="muted" id="scoreSaved" style="font-size:11px"></p>
+          </div>
+        </div>
+      </section>
+
+      <section id="adti" class="view hidden">
+        <div class="pagehead"><div><h2>ADTI Tracker</h2><p>Universitet fanlari bo‘yicha haftalik takrorlash.</p></div></div>
+        <div class="grid two">
+          <div class="card"><h3>Fanlar</h3><div id="adtiSubjects"></div></div>
+          <div class="card"><h3>Haftalik qayd</h3><div class="field"><label>Qaysi mavzuni o‘rganding?</label><input id="adtiTopic" placeholder="Masalan: Cranial nerves"></div><div class="field"><label>O‘zlashtirish darajasi</label><select id="adtiLevel"><option>Qayta ko‘rish kerak</option><option>O‘rtacha</option><option>Yaxshi tushundim</option></select></div><div class="field"><label>Keyingi qadam</label><textarea id="adtiNext" rows="3" placeholder="Savollar yechish, atlasdan takrorlash..."></textarea></div><button class="btn primary" id="saveAdti">Qaydni saqlash</button><div id="adtiNotes" style="margin-top:12px"></div></div>
+        </div>
+      </section>
+
+      <section id="statistics" class="view hidden">
+        <div class="pagehead"><div><h2>Statistics</h2><p>Raqamlar — o‘zingga baho berish uchun, o‘zingni aldash uchun emas.</p></div><button class="btn" id="exportData">Ma’lumotlarni eksport qilish</button></div>
+        <div class="grid three">
+          <div class="card"><div class="stat-label">USMLE tugatilgan</div><div class="stat-value" id="statUsmle">0</div><div class="stat-foot">Jami 186 dars</div></div>
+          <div class="card"><div class="stat-label">IELTS checklist</div><div class="stat-value" id="statIelts">0%</div><div class="stat-foot">Joriy hafta</div></div>
+          <div class="card"><div class="stat-label">Bugungi vazifalar</div><div class="stat-value" id="statToday">0%</div><div class="stat-foot">Joriy kun</div></div>
+        </div>
+        <div class="card" style="margin-top:14px"><h3>Asosiy qoidalar</h3><ul class="muted" style="font-size:13px;line-height:1.9;padding-left:18px"><li>Yakshanba — oila va do‘stlar uchun, o‘qish rejalashtirilmaydi.</li><li>USMLE darsini “Completed” qilishdan oldin o‘zing tushuntirib bera olishing kerak.</li><li>IELTS natijasini faqat mashq soni bilan emas, xatolar tahlili bilan bahola.</li><li>Bir kun qolib ketsa, ertasi kuni ikki baravar yuklama qo‘shma — rejani davom ettir.</li></ul></div>
+      </section>
+    </main>
+  </div>
+  <nav class="bottomnav" id="bottomNav"></nav>
+  <div class="foot">MY DAILY SYSTEM · Ma’lumotlar ushbu qurilmada saqlanadi</div>
+</div>
+<script>
+const navItems=[["dashboard","⌂","Dashboard"],["schedule","▦","Jadval"],["usmle","✚","USMLE"],["ielts","A","IELTS"],["adti","▤","ADTI"],["statistics","◷","Statistika"]];
+const schedule=[
+ ["Dushanba","08:00–10:50","Biochemistry · Chorguzar"],
+ ["Seshanba","11:50–14:00","Psychology · Clinic"],
+ ["Chorshanba","08:40–10:50","Human Anatomy · Main building"],
+ ["Payshanba","08:00–10:10","Microbiology · Chorguzar (B group)"],
+ ["Juma","08:40–10:50 / 11:50–14:00","Hygiene · Lyceum / Histology · Clinic"],
+ ["Shanba","08:40–10:50","Normal Physiology · TTJ"],
+ ["Yakshanba","Dam olish","Oila va do‘stlar"]
+];
+const units=[["Embryology",15],["Gross Anatomy",12],["Neuroanatomy",12],["Physiology",27],["Biochemistry",12],["Immunology",6],["Microbiology",18],["General Pathology",5],["Pathology & Pharmacology",52],["Pharmacology",24],["Public Health",3]];
+const ieltsTasks=["Listening practice 1","Listening practice 2","Reading practice 1","Reading practice 2","Writing Task 1","Writing Task 2","Speaking session 1","Speaking session 2","Speaking session 3","Vocabulary: 50–60 words","Grammar: 2 topics"];
+const subjects=["Anatomy","Histology","Biochemistry","Microbiology","Normal Physiology"];
+const todayKey=()=>new Date().toISOString().slice(0,10);
+const weekKey=()=>{const d=new Date();const x=new Date(d);x.setDate(d.getDate()-((d.getDay()+6)%7));return x.toISOString().slice(0,10)};
+let data=JSON.parse(localStorage.getItem("mds-data")||"{}");
+data.tasks=data.tasks||{};data.lessons=data.lessons||{};data.ielts=data.ielts||{};data.adti=data.adti||{};data.notes=data.notes||[];data.scores=data.scores||{};
+function save(){localStorage.setItem("mds-data",JSON.stringify(data));renderAll()}
+function el(id){return document.getElementById(id)}
+function taskList(){return [
+ ["USMLE — 1 lesson","Mustaqil o‘qish"],
+ ["IELTS — Listening yoki Reading","English practice"],
+ ["IELTS — Writing yoki Speaking","English output"],
+ ["ADTI — ertangi darsga tayyorgarlik","University"],
+ ["Anatomy / Histology revision","University"]
+]}
+function navHtml(){return navItems.map(([id,ico,label])=>`<button class="nav ${id==="dashboard"?"active":""}" data-go="${id}"><span>${ico}</span><span>${label}</span></button>`).join("")}
+el("sideNav").innerHTML=navHtml();el("bottomNav").innerHTML=navHtml();
+function go(id){document.querySelectorAll(".view").forEach(v=>v.classList.add("hidden"));el(id).classList.remove("hidden");document.querySelectorAll(".nav").forEach(b=>b.classList.toggle("active",b.dataset.go===id));window.scrollTo({top:0,behavior:"smooth"})}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(b)go(b.dataset.go)});
+function renderSchedule(){const html=schedule.map((d,i)=>`<div class="day ${i===6?"off":""}"><strong>${d[0]}</strong><small>${d[1]}</small><div>${d[2]}</div></div>`).join("");el("fullWeek").innerHTML=html;el("weekPreview").innerHTML=html}
+function renderDashboard(){
+ const tasks=taskList(),key=todayKey();const done=data.tasks[key]||[];el("todayTasks").innerHTML=tasks.map((t,i)=>`<div class="task"><input type="checkbox" data-task="${i}" ${done.includes(i)?"checked":""}><div class="task-main"><div class="task-title ${done.includes(i)?"done":""}">${t[0]}</div><div class="task-sub">${t[1]}</div></div><span class="pill ${done.includes(i)?"done":""}">${done.includes(i)?"Done":"Pending"}</span></div>`).join("");
+ const pct=Math.round(done.length/tasks.length*100);el("todayPct").textContent=pct+"%";el("todayBar").style.width=pct+"%";el("statToday").textContent=pct+"%";
+ const total=Object.values(data.lessons).filter(x=>x==="done"||x==="review").length;el("usmleCount").textContent=total+"/186";el("statUsmle").textContent=total;
+ const ic=(data.ielts[weekKey()]||[]).length;el("ieltsCount").textContent=ic+"/11";el("statIelts").textContent=Math.round(ic/11*100)+"%";
+ const ac=(data.adti[weekKey()]||[]).length;el("adtiCount").textContent=ac+"/5";
+ el("focusBars").innerHTML=[["USMLE",total,186],["IELTS",ic,11],["ADTI",ac,5]].map(([n,v,m])=>`<div style="margin:13px 0"><div class="unit-top"><span style="font-size:12px">${n}</span><span class="muted" style="font-size:11px">${v}/${m}</span></div><div class="progress" style="margin-top:7px"><i style="width:${Math.min(100,v/m*100)}%"></i></div></div>`).join("");
+}
+function renderUsmle(){let offset=0,done=0;el("units").innerHTML=units.map(([name,count],u)=>{let buttons="";for(let i=1;i<=count;i++){const id=`${u}-${i}`,s=data.lessons[id]||"todo";if(s!=="todo")done++;buttons+=`<button class="lesson ${s}" data-lesson="${id}" title="Holatni almashtirish">${i}${s==="done"?" ✓":s==="review"?" ↻":""}</button>`}offset+=count;return `<div class="unit"><div class="unit-top"><div class="unit-title">Unit ${u+1} — ${name}</div><div class="unit-meta">${count} lessons</div></div><div class="lessons">${buttons}</div></div>`}).join("");let p=Math.round(done/186*100);el("usmleProgress").textContent=p+"% complete";el("usmleFraction").textContent=done+" / 186";el("usmleBar").style.width=p+"%"}
+function renderIelts(){const checked=data.ielts[weekKey()]||[];el("ieltsChecks").innerHTML=ieltsTasks.map((t,i)=>`<label class="checkitem"><input type="checkbox" data-ielts="${i}" ${checked.includes(i)?"checked":""}>${t}</label>`).join("");["listeningScore","readingScore","writingBand","speakingBand"].forEach(id=>el(id).value=data.scores[id]??"")}
+function renderAdti(){el("adtiSubjects").innerHTML=subjects.map((s,i)=>{const done=(data.adti[weekKey()]||[]).includes(i);return `<div class="subject"><div><strong>${s}</strong><br><span>${done?"Takrorlandi":"Bu hafta belgilanmagan"}</span></div><button class="btn small" data-subject="${i}">${done?"Bajarildi ✓":"Belgilash"}</button></div>`}).join("");el("adtiNotes").innerHTML=data.notes.slice(-5).reverse().map(n=>`<div class="unit"><strong style="font-size:12px">${n.topic}</strong><div class="unit-meta">${n.level} · ${n.date}</div><div style="font-size:11px;margin-top:5px">${n.next||""}</div></div>`).join("")}
+function renderStats(){let total=Object.values(data.lessons).filter(x=>x==="done"||x==="review").length;el("statUsmle").textContent=total;let i=(data.ielts[weekKey()]||[]).length;el("statIelts").textContent=Math.round(i/11*100)+"%";let t=(data.tasks[todayKey()]||[]).length;el("statToday").textContent=Math.round(t/5*100)+"%"}
+function renderAll(){renderDashboard();renderSchedule();renderUsmle();renderIelts();renderAdti();renderStats()}
+document.addEventListener("change",e=>{if(e.target.matches("[data-task]")){const i=+e.target.dataset.task,k=todayKey();data.tasks[k]=data.tasks[k]||[];data.tasks[k]=e.target.checked?[...new Set([...data.tasks[k],i])]:data.tasks[k].filter(x=>x!==i);save()}if(e.target.matches("[data-ielts]")){const i=+e.target.dataset.ielts,k=weekKey();data.ielts[k]=data.ielts[k]||[];data.ielts[k]=e.target.checked?[...new Set([...data.ielts[k],i])]:data.ielts[k].filter(x=>x!==i);save()}});
+document.addEventListener("click",e=>{const l=e.target.closest("[data-lesson]");if(l){const id=l.dataset.lesson,s=data.lessons[id]||"todo";data.lessons[id]=s==="todo"?"done":s==="done"?"review":"todo";save()}const a=e.target.closest("[data-subject]");if(a){const i=+a.dataset.subject,k=weekKey();data.adti[k]=data.adti[k]||[];data.adti[k]=data.adti[k].includes(i)?data.adti[k].filter(x=>x!==i):[...data.adti[k],i];save()}});
+el("saveIeltsScores").onclick=()=>{["listeningScore","readingScore","writingBand","speakingBand"].forEach(id=>data.scores[id]=el(id).value);localStorage.setItem("mds-data",JSON.stringify(data));el("scoreSaved").textContent="Natijalar saqlandi."};
+el("clearIelts").onclick=()=>{if(confirm("Joriy hafta IELTS checklistini yangilaysizmi?")){data.ielts[weekKey()]=[];save()}};
+el("saveAdti").onclick=()=>{const topic=el("adtiTopic").value.trim();if(!topic)return alert("Avval mavzuni kiriting.");data.notes.push({topic,level:el("adtiLevel").value,next:el("adtiNext").value,date:new Date().toLocaleDateString("uz-UZ")});el("adtiTopic").value="";el("adtiNext").value="";save()};
+el("resetDay").onclick=()=>{if(confirm("Bugungi vazifalar belgilanishini tozalaysizmi?")){data.tasks[todayKey()]=[];save()}};
+el("exportData").onclick=()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="my-daily-system-backup.json";a.click();URL.revokeObjectURL(url)};
+el("todayLabel").textContent=new Date().toLocaleDateString("uz-UZ",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+renderAll();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script>
+</body></html>
