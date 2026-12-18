@@ -1,38 +1,37 @@
-# My Daily System
+# 🧒 Sogʻlom bolajon
 
-Responsive productivity dashboard with PWA support.
+Maktabgacha taʼlim muassasalarida bolalarning jismoniy rivojlanishini baholash (dalolatnoma tuzish) boʻyicha oʻquv ilovasi.
 
-## Features
-- Dashboard with daily checklist and progress
-- ADTI weekly timetable (based on the schedule provided)
-- USMLE tracker with all 186 lessons and three states: Not started, Completed, Reviewed
-- IELTS weekly practice checklist and score log
-- ADTI subject checklist and study notes
-- Statistics and JSON export
-- Local-first storage using browser localStorage
-- PWA manifest and service worker for install/offline shell
+## Imkoniyatlari
 
-## Run locally
-Because service workers require HTTPS or localhost, use a local server:
+- 🎮 **Test**: 10 ta rasmli savol, izohlar, yulduzchalar va daraja
+- 📝 **Dalolatnoma**: boʻy, vazn, koʻkrak aylanasi, ITM va jismoniy sifatlar boʻyicha tayyor hujjat matni
+- 🌙 Yorugʻ va qorongʻi rejimni avtomatik qoʻllab-quvvatlaydi
+- 📱 Telefonda qulay ishlaydi
 
-```bash
-python3 -m http.server 8000
+## GitHub Pages orqali ishga tushirish
+
+1. [github.com](https://github.com) saytida yangi **repository** yarating (masalan, `soglom-bolajon`). **Public** tanlang.
+2. **Add file → Upload files** tugmasini bosing, `index.html` va `README.md` fayllarini yuklab, **Commit changes** ni bosing.
+3. **Settings → Pages** boʻlimiga oʻting.
+4. **Source**: `Deploy from a branch`, **Branch**: `main` va `/ (root)` ni tanlab, **Save** ni bosing.
+5. 1–2 daqiqadan soʻng ilova shu manzilda ochiladi:
+
+```
+https://FOYDALANUVCHI-NOMI.github.io/soglom-bolajon/
 ```
 
-Then open http://localhost:8000
+> ⚠️ Asosiy fayl nomi aynan `index.html` boʻlishi kerak.
 
-## Publish
-Upload the folder to a static hosting provider such as Vercel, Netlify, or GitHub Pages. HTTPS is required for PWA installation and service worker support.
+## Savollarni oʻzgartirish
 
-## Install on iPhone
-1. Open the published HTTPS URL in Safari.
-2. Tap Share.
-3. Choose Add to Home Screen.
-4. Open it from the new home-screen icon.
+`index.html` ichidagi `const Q=[` qismida savollar turadi. Har bir savolda:
 
-## Important limitations in v1
-- Data is stored on this browser/device only. It does not sync between devices.
-- No account/login or cloud database yet.
-- Timetable contains class times only; independent study blocks should be customized around actual commute and energy.
-- The six USMLE lessons/week pacing is represented as a goal, not auto-assigned to dates.
-- Back up data periodically using Statistics → Export data.
+- `e`: rasm (emoji)
+- `q`: savol matni
+- `o`: variantlar (**birinchisi har doim toʻgʻri javob**, ilova ularni oʻzi aralashtiradi)
+- `x`: javobdan keyin chiqadigan izoh
+
+## Texnologiya
+
+Oddiy HTML, CSS va JavaScript. Hech qanday kutubxona yoki server kerak emas.
