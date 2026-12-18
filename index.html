@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="uz">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sogʻlom bolajon: jismoniy rivojlanishni baholash</title>
-<meta name="description" content="Maktabgacha taʼlim tarbiyachilari uchun: bolalarning jismoniy rivojlanishini baholash boʻyicha rasmli test va dalolatnoma tuzish ilovasi.">
+<title>Healthy Child: assessing physical development</title>
+<meta name="description" content="A picture quiz and an assessment report builder for preschool educators: assessing children’s physical development (height, weight, BMI, physical qualities).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E🧒%3C/text%3E%3C/svg%3E">
 <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&display=swap" rel="stylesheet">
 <style>
@@ -57,45 +57,45 @@ h3{margin:6px 0 0;font-size:16px}
 <div class="wrap">
 <header>
 <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="34" r="22" fill="#ffd9a8"/><path d="M12 28c2-14 14-20 24-18 8 1 16 8 16 18-6-6-14-9-22-8-8 0-14 3-18 8z" fill="#7a4a2b"/><circle cx="24" cy="36" r="3" fill="#1e2a44"/><circle cx="40" cy="36" r="3" fill="#1e2a44"/><path d="M25 44q7 7 14 0" stroke="#1e2a44" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="19" cy="42" r="4" fill="#ff9a8b" opacity=".6"/><circle cx="45" cy="42" r="4" fill="#ff9a8b" opacity=".6"/></svg>
-<div><h1>Sogʻlom bolajon</h1><p>Maktabgacha taʼlimda jismoniy rivojlanishni baholash</p></div>
+<div><h1>Healthy Child</h1><p>Assessing physical development in preschool education</p></div>
 </header>
 <div class="tabs" role="tablist">
-<button class="tab" role="tab" id="t-quiz" aria-selected="true" onclick="tab('quiz')">🎮 Test</button>
-<button class="tab" role="tab" id="t-act" aria-selected="false" onclick="tab('act')">📝 Dalolatnoma</button>
+<button class="tab" role="tab" id="t-quiz" aria-selected="true" onclick="tab('quiz')">🎮 Quiz</button>
+<button class="tab" role="tab" id="t-act" aria-selected="false" onclick="tab('act')">📝 Report</button>
 </div>
 
 <section id="quiz" class="card"></section>
 
 <section id="act" hidden>
 <div class="card f">
-<label>Muassasa nomi<input id="mtm" placeholder="Masalan: 25-sonli MTT"></label>
+<label>Institution name<input id="mtm" placeholder="e.g. Kindergarten No. 25"></label>
 <div class="row">
-<label>Guruh<input id="grp" placeholder="Oʻrta guruh"></label>
-<label>Sana<input id="dt" type="date"></label>
+<label>Group<input id="grp" placeholder="Middle group"></label>
+<label>Date<input id="dt" type="date"></label>
 </div>
-<label>Bolaning F.I.Sh.<input id="fio" placeholder="Familiya Ism Sharif"></label>
-<label>Tugʻilgan sana<input id="bd" type="date"></label>
-<h3>📏 Antropometrik oʻlchovlar</h3>
+<label>Child’s full name<input id="fio" placeholder="Surname, first name, patronymic"></label>
+<label>Date of birth<input id="bd" type="date"></label>
+<h3>📏 Anthropometric measurements</h3>
 <div class="row">
-<label>Boʻy (sm)<input id="h" type="number" inputmode="decimal" oninput="bmi()"></label>
-<label>Vazn (kg)<input id="w" type="number" inputmode="decimal" oninput="bmi()"></label>
+<label>Height (cm)<input id="h" type="number" inputmode="decimal" oninput="bmi()"></label>
+<label>Weight (kg)<input id="w" type="number" inputmode="decimal" oninput="bmi()"></label>
 </div>
-<label>Koʻkrak qafasi aylanasi (sm)<input id="ch" type="number" inputmode="decimal"></label>
-<div class="bmi" id="bmi">⚖️ ITM: boʻy va vaznni kiriting</div>
-<h3>🏅 Jismoniy sifatlar</h3>
+<label>Chest circumference (cm)<input id="ch" type="number" inputmode="decimal"></label>
+<div class="bmi" id="bmi">⚖️ BMI: enter height and weight</div>
+<h3>🏅 Physical qualities</h3>
 <div class="row">
-<label>🏃 Tezkorlik<select id="s1"></select></label>
-<label>🤸 Egiluvchanlik<select id="s2"></select></label>
-<label>🦩 Muvozanat<select id="s3"></select></label>
-<label>🦘 Sakrovchanlik<select id="s4"></select></label>
+<label>🏃 Speed<select id="s1"></select></label>
+<label>🤸 Flexibility<select id="s2"></select></label>
+<label>🦩 Balance<select id="s3"></select></label>
+<label>🦘 Jumping ability<select id="s4"></select></label>
 </div>
 <p class="err" id="err"></p>
-<button class="btn" onclick="makeAct()">✨ Dalolatnoma tuzish</button>
+<button class="btn" onclick="makeAct()">✨ Create report</button>
 </div>
 <div id="out" hidden>
 <div class="paper" id="paper"></div>
-<button class="btn alt" onclick="copyAct()">📋 Nusxa olish</button>
-<p class="hint" id="cp">Nusxani Word yoki Telegramʼga joylashtirib, chop etishingiz mumkin.</p>
+<button class="btn alt" onclick="copyAct()">📋 Copy text</button>
+<p class="hint" id="cp">Paste the copied text into Word or Telegram and print it.</p>
 </div>
 </section>
 </div>
@@ -103,18 +103,18 @@ h3{margin:6px 0 0;font-size:16px}
 <script>
 const $=s=>document.querySelector(s);
 const Q=[
-{e:"📏",q:"Bolaning boʻyi qaysi asbob bilan oʻlchanadi?",o:["Stadiometr (boʻy oʻlchagich)","Termometr","Tonometr","Spirometr"],x:"Boʻy stadiometr yordamida, bola poyabzalsiz va tik turgan holda oʻlchanadi."},
-{e:"⚖️",q:"Bolaning vazni (tana massasi) qaysi birlikda ifodalanadi?",o:["Kilogramm (kg)","Litr (l)","Santimetr (sm)","Sekund (s)"],x:"Vazn tibbiy tarozida oʻlchanadi va kilogrammda yoziladi."},
-{e:"🌅",q:"Vaznni oʻlchash uchun eng toʻgʻri vaqt qaysi?",o:["Ertalab, nonushtadan oldin","Tushlikdan keyin darhol","Faol oʻyindan soʻng","Kechki ovqatdan keyin"],x:"Ertalabki oʻlchov eng aniq: bola hali ovqatlanmagan va charchamagan boʻladi."},
-{e:"🧮",q:"ITM (tana massasi indeksi) qanday hisoblanadi?",o:["Vazn (kg) ÷ boʻy (m) kvadrati","Boʻy (sm) × vazn (kg)","Vazn ÷ yosh","Boʻy − vazn"],x:"ITM = vazn (kg) / boʻy² (m²). Bolalarda natija yosh va jinsga mos sentil jadvallari bilan solishtiriladi."},
-{e:"🏃",q:"Tezkorlik sifati qaysi mashq bilan baholanadi?",o:["30 metrga yugurish","Oldinga egilish","Bir oyoqda turish","Sekin yurish"],x:"Qisqa masofaga yugurish vaqti bolaning tezkorligini koʻrsatadi."},
-{e:"🤸",q:"Egiluvchanlikni tekshirishda bola nima qiladi?",o:["Oʻtirib, oldinga egiladi","30 m yuguradi","Toʻp uloqtiradi","Arqonda sakraydi"],x:"Oyoqlar tizzadan bukilmagan holda oldinga egilinadi va qoʻl uchlari qayergacha yetishi oʻlchanadi."},
-{e:"🦩",q:"Muvozanat qaysi sinov bilan baholanadi?",o:["Bir oyoqda turish","Joyidan sakrash","Toʻp tashlash","Yugurish"],x:"Bola bir oyoqda necha soniya turib qola olishi muvozanat koʻrsatkichidir."},
-{e:"🧵",q:"Koʻkrak qafasi aylanasi nima bilan oʻlchanadi?",o:["Santimetrli lenta","Termometr","Soat","Tarozi"],x:"Lenta orqadan kurak suyagi ostidan, oldindan koʻkrak uchlari sathidan oʻtkaziladi."},
-{e:"📝",q:"Dalolatnomada nimalar koʻrsatiladi?",o:["Bola F.I.Sh., yoshi, oʻlchov natijalari, xulosa va imzolar","Faqat bolaning ismi","Ota-onaning maoshi","Bolaning sevimli multfilmi"],x:"Dalolatnomada sana, muassasa, guruh, bola maʼlumotlari, natijalar, xulosa va komissiya imzosi boʻladi."},
-{e:"🥗",q:"Qaysi biri bolaning jismoniy rivojlanishiga ijobiy taʼsir qiladi?",o:["Toʻgʻri ovqatlanish, uyqu va harakatli oʻyinlar","Kun boʻyi telefon koʻrish","Uyqusizlik","Faqat shirinlik yeyish"],x:"Muvozanatli ovqat, toʻliq uyqu va toza havoda harakat bolaning oʻsishini qoʻllab-quvvatlaydi."}
+{e:"📏",q:"Which instrument is used to measure a child’s height?",o:["Stadiometer (height meter)","Thermometer","Blood pressure monitor","Spirometer"],x:"Height is measured with a stadiometer while the child stands upright without shoes."},
+{e:"⚖️",q:"In which unit is a child’s weight (body mass) expressed?",o:["Kilogram (kg)","Litre (L)","Centimetre (cm)","Second (s)"],x:"Weight is measured on a medical scale and recorded in kilograms."},
+{e:"🌅",q:"What is the best time to weigh a child?",o:["In the morning, before breakfast","Right after lunch","After active play","After dinner"],x:"Morning measurements are the most accurate: the child hasn’t eaten yet and isn’t tired."},
+{e:"🧮",q:"How is BMI (body mass index) calculated?",o:["Weight (kg) ÷ height (m) squared","Height (cm) × weight (kg)","Weight ÷ age","Height − weight"],x:"BMI = weight (kg) / height² (m²). For children, the result is compared with age- and sex-specific percentile tables."},
+{e:"🏃",q:"Which exercise assesses speed?",o:["Running 30 metres","Forward bend","Standing on one leg","Slow walking"],x:"The time over a short sprint shows how fast a child is."},
+{e:"🤸",q:"How is flexibility tested?",o:["Sitting and bending forward","Running 30 m","Throwing a ball","Jumping rope"],x:"With straight knees, the child bends forward and the reach of the fingertips is measured."},
+{e:"🦩",q:"Which test assesses balance?",o:["Standing on one leg","Standing long jump","Throwing a ball","Running"],x:"How many seconds a child can stand on one leg is a measure of balance."},
+{e:"🧵",q:"What is used to measure chest circumference?",o:["Measuring tape","Thermometer","Clock","Scale"],x:"The tape goes under the shoulder blades at the back and at nipple level at the front."},
+{e:"📝",q:"What does the assessment report include?",o:["Child’s full name, age, measurement results, conclusion and signatures","Only the child’s first name","The parents’ salary","The child’s favourite cartoon"],x:"The report includes the date, institution, group, child’s details, results, conclusion and the commission’s signatures."},
+{e:"🥗",q:"Which of these positively affects a child’s physical development?",o:["Balanced diet, enough sleep and active play","Watching a phone all day","Lack of sleep","Eating only sweets"],x:"Balanced meals, full sleep and movement in fresh air support healthy growth."}
 ];
-const R=[[9,"🏆","Ustoz-murabbiy!","Ajoyib! Baholash tartibini aʼlo bilasiz."],[7,"🥇","Malakali tarbiyachi","Juda yaxshi natija! Bir oz takrorlash kifoya."],[5,"🙂","Yaxshi boshlanish","Izohlarni oʻqib chiqib, yana urinib koʻring."],[0,"📚","Mashq qilamiz!","Qayta urinib koʻring, har safar yaxshilanadi."]];
+const R=[[9,"🏆","Master educator!","Excellent! You know the assessment procedure very well."],[7,"🥇","Skilled educator","Great result! A little review will do."],[5,"🙂","Good start","Read the explanations and try again."],[0,"📚","Let’s practise!","Try again, you’ll improve each time."]];
 let st={i:0,score:0,done:false,qs:[],pick:null,streak:0};
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function startQuiz(){st={i:0,score:0,done:false,pick:null,streak:0,qs:sh(Q).map(q=>({...q,o:sh(q.o.map((t,k)=>({t,c:k===0})))}))};renderQuiz()}
@@ -122,69 +122,69 @@ function renderQuiz(){
  const el=$("#quiz");
  if(st.done){
   const r=R.find(r=>st.score>=r[0]);const n=Math.round(st.score/2);
-  el.innerHTML=`<div class="res"><div class="big">${r[1]}</div><h2>${r[2]}</h2><div class="stars" aria-label="${n} yulduz">${"⭐".repeat(n)}${"☆".repeat(5-n)}</div><p><b>${st.score} / ${Q.length}</b> toʻgʻri javob</p><p>${r[3]}</p><button class="btn" onclick="startQuiz()">🔄 Qayta boshlash</button><button class="btn alt" onclick="tab('act')">📝 Dalolatnoma tuzishga oʻtish</button></div>`;return}
+  el.innerHTML=`<div class="res"><div class="big">${r[1]}</div><h2>${r[2]}</h2><div class="stars" aria-label="${n} stars">${"⭐".repeat(n)}${"☆".repeat(5-n)}</div><p><b>${st.score} / ${Q.length}</b> correct answers</p><p>${r[3]}</p><button class="btn" onclick="startQuiz()">🔄 Restart</button><button class="btn alt" onclick="tab('act')">📝 Go to the report</button></div>`;return}
  const q=st.qs[st.i],p=st.pick,L="ABCD";
  const opts=q.o.map((o,k)=>{let c="";if(p!==null){if(o.c)c="ok";else if(k===p)c="no"}
   return `<button class="opt ${c}" ${p!==null?"disabled":""} onclick="pick(${k})"><b>${L[k]}</b>${o.t}</button>`}).join("");
  let fb="";
- if(p!==null){const ok=q.o[p].c;fb=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"Barakalla! 🎉":"Deyarli topdingiz 🤔"}</b> ${q.x}</div><button class="btn" onclick="next()">${st.i===Q.length-1?"Natijani koʻrish":"Keyingisi"}</button>`}
+ if(p!==null){const ok=q.o[p].c;fb=`<div class="fb ${ok?"ok":"no"}"><b>${ok?"Well done! 🎉":"Almost there 🤔"}</b> ${q.x}</div><button class="btn" onclick="next()">${st.i===Q.length-1?"See results":"Next"}</button>`}
  el.innerHTML=`<div class="tape" role="progressbar" aria-valuemin="0" aria-valuemax="${Q.length}" aria-valuenow="${st.i+(p!==null?1:0)}"><i style="width:${(st.i+(p!==null?1:0))/Q.length*100}%"></i></div>
- <div class="meta"><span>Savol ${st.i+1} / ${Q.length}</span><span>${st.streak>1?"🔥 "+st.streak+" ketma-ket · ":""}⭐ ${st.score}</span></div>
- <div class="pic" key="${st.i}">${q.e}</div><p class="q">${q.q}</p>${opts}${fb}`;
+ <div class="meta"><span>Question ${st.i+1} / ${Q.length}</span><span>${st.streak>1?"🔥 "+st.streak+" in a row · ":""}⭐ ${st.score}</span></div>
+ <div class="pic">${q.e}</div><p class="q">${q.q}</p>${opts}${fb}`;
 }
 function pick(k){if(st.pick!==null)return;st.pick=k;if(st.qs[st.i].o[k].c){st.score++;st.streak++}else st.streak=0;renderQuiz()}
 function next(){st.pick=null;if(st.i===Q.length-1)st.done=true;else st.i++;renderQuiz();window.scrollTo({top:0})}
 function tab(t){["quiz","act"].forEach(x=>{$("#"+x).hidden=x!==t;$("#t-"+x).setAttribute("aria-selected",x===t)});window.scrollTo({top:0})}
 
-const LV=["Oʻrta","Yuqori","Past"];
+const LV=["Average","High","Low"];
 ["s1","s2","s3","s4"].forEach(id=>$("#"+id).innerHTML=LV.map(v=>`<option>${v}</option>`).join(""));
 const today=new Date();$("#dt").value=today.getFullYear()+"-"+String(today.getMonth()+1).padStart(2,"0")+"-"+String(today.getDate()).padStart(2,"0");
 const fmt=s=>s?s.split("-").reverse().join("."):"—";
-function age(b){if(!b)return "";const d=new Date(b),n=new Date();let m=(n.getFullYear()-d.getFullYear())*12+n.getMonth()-d.getMonth();if(n.getDate()<d.getDate())m--;return m<0?"":" ("+Math.floor(m/12)+" yosh "+(m%12)+" oy)"}
+function age(b){if(!b)return "";const d=new Date(b),n=new Date();let m=(n.getFullYear()-d.getFullYear())*12+n.getMonth()-d.getMonth();if(n.getDate()<d.getDate())m--;return m<0?"":" ("+Math.floor(m/12)+" years "+(m%12)+" months)"}
 function calc(){const h=+$("#h").value/100,w=+$("#w").value;return h>0.5&&w>0?(w/(h*h)).toFixed(1):null}
-function bmi(){const b=calc();$("#bmi").textContent=b?"⚖️ ITM: "+b+" kg/m². Sentil jadval bilan solishtiring.":"⚖️ ITM: boʻy va vaznni kiriting"}
+function bmi(){const b=calc();$("#bmi").textContent=b?"⚖️ BMI: "+b+" kg/m². Compare with percentile tables.":"⚖️ BMI: enter height and weight"}
 function makeAct(){
  const g=id=>$("#"+id).value.trim()||"—";
- if(!$("#fio").value.trim()||!calc()){$("#err").textContent="Bola F.I.Sh., boʻy va vaznini kiriting.";return}
+ if(!$("#fio").value.trim()||!calc()){$("#err").textContent="Enter the child’s full name, height and weight.";return}
  $("#err").textContent="";
- const names=["Tezkorlik","Egiluvchanlik","Muvozanat","Sakrovchanlik"];
+ const names=["Speed","Flexibility","Balance","Jumping ability"];
  const lv=[1,2,3,4].map(i=>$("#s"+i).value);
- const low=names.filter((n,i)=>lv[i]==="Past");
- const concl=low.length?`${low.join(", ")} boʻyicha natijalar past. Individual mashgʻulotlar, harakatli oʻyinlar va ota-onalar bilan hamkorlik tavsiya etiladi.`:"Bolaning jismoniy rivojlanishi yosh meʼyoriga mos.";
- const t=`DALOLATNOMA
-Maktabgacha taʼlim muassasasida bolaning jismoniy rivojlanishini baholash
+ const low=names.filter((n,i)=>lv[i]==="Low");
+ const concl=low.length?`Results are low in: ${low.join(", ")}. Individual sessions, active games and cooperation with parents are recommended.`:"The child’s physical development corresponds to age norms.";
+ const t=`ASSESSMENT REPORT
+Assessment of a child’s physical development in a preschool education institution
 
-Sana: ${fmt($("#dt").value)}
-Muassasa: ${g("mtm")}
-Guruh: ${g("grp")}
+Date: ${fmt($("#dt").value)}
+Institution: ${g("mtm")}
+Group: ${g("grp")}
 
-1. Bola haqida
-F.I.Sh.: ${g("fio")}
-Tugʻilgan sana: ${fmt($("#bd").value)}${age($("#bd").value)}
+1. Child details
+Full name: ${g("fio")}
+Date of birth: ${fmt($("#bd").value)}${age($("#bd").value)}
 
-2. Antropometrik koʻrsatkichlar
-Boʻy: ${g("h")} sm
-Vazn: ${g("w")} kg
-Koʻkrak qafasi aylanasi: ${g("ch")} sm
-ITM: ${calc()} kg/m²
+2. Anthropometric measurements
+Height: ${g("h")} cm
+Weight: ${g("w")} kg
+Chest circumference: ${g("ch")} cm
+BMI: ${calc()} kg/m²
 
-3. Jismoniy sifatlar
+3. Physical qualities
 ${names.map((n,i)=>n+": "+lv[i]).join("\n")}
 
-4. Xulosa
+4. Conclusion
 ${concl}
 
-Komissiya aʼzolari:
-Tarbiyachi: ____________
-Hamshira: ____________
-Muassasa mudiri: ____________`;
- $("#paper").textContent=t;$("#out").hidden=false;$("#cp").textContent="Nusxani Word yoki Telegramʼga joylashtirib, chop etishingiz mumkin.";
+Commission members:
+Educator: ____________
+Nurse: ____________
+Institution director: ____________`;
+ $("#paper").textContent=t;$("#out").hidden=false;$("#cp").textContent="Paste the copied text into Word or Telegram and print it.";
  $("#out").scrollIntoView({behavior:"smooth"});
 }
 async function copyAct(){
  const t=$("#paper").textContent,m=$("#cp");
- try{await navigator.clipboard.writeText(t);m.textContent="Nusxalandi ✅"}
- catch(e){try{const r=document.createRange();r.selectNodeContents($("#paper"));const s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent="Matn belgilandi. Qoʻlda nusxa oling."}catch(e2){m.textContent="Matnni belgilab, nusxa oling."}}
+ try{await navigator.clipboard.writeText(t);m.textContent="Copied ✅"}
+ catch(e){try{const r=document.createRange();r.selectNodeContents($("#paper"));const s=getSelection();s.removeAllRanges();s.addRange(r);m.textContent="Text selected. Please copy it manually."}catch(e2){m.textContent="Select the text and copy it."}}
 }
 startQuiz();
 </script>

@@ -1,37 +1,37 @@
-# 🧒 Sogʻlom bolajon
+# 🧒 Healthy Child
 
-Maktabgacha taʼlim muassasalarida bolalarning jismoniy rivojlanishini baholash (dalolatnoma tuzish) boʻyicha oʻquv ilovasi.
+A learning app about assessing children’s physical development in preschool education institutions and drawing up the assessment report (*dalolatnoma*).
 
-## Imkoniyatlari
+## Features
 
-- 🎮 **Test**: 10 ta rasmli savol, izohlar, yulduzchalar va daraja
-- 📝 **Dalolatnoma**: boʻy, vazn, koʻkrak aylanasi, ITM va jismoniy sifatlar boʻyicha tayyor hujjat matni
-- 🌙 Yorugʻ va qorongʻi rejimni avtomatik qoʻllab-quvvatlaydi
-- 📱 Telefonda qulay ishlaydi
+- 🎮 **Quiz**: 10 picture questions with explanations, stars and a final rank
+- 📝 **Report**: ready-to-use report text built from height, weight, chest circumference, BMI and physical qualities
+- 🌙 Light and dark mode switch automatically
+- 📱 Works comfortably on phones
 
-## GitHub Pages orqali ishga tushirish
+## Run it with GitHub Pages
 
-1. [github.com](https://github.com) saytida yangi **repository** yarating (masalan, `soglom-bolajon`). **Public** tanlang.
-2. **Add file → Upload files** tugmasini bosing, `index.html` va `README.md` fayllarini yuklab, **Commit changes** ni bosing.
-3. **Settings → Pages** boʻlimiga oʻting.
-4. **Source**: `Deploy from a branch`, **Branch**: `main` va `/ (root)` ni tanlab, **Save** ni bosing.
-5. 1–2 daqiqadan soʻng ilova shu manzilda ochiladi:
+1. On [github.com](https://github.com), create a new **repository**, for example `healthy-child`. Choose **Public**.
+2. Click **Add file → Upload files**, upload `index.html` and `README.md`, then click **Commit changes**.
+3. Go to **Settings → Pages**.
+4. Under **Source** choose `Deploy from a branch`, then **Branch**: `main` and `/ (root)`, and click **Save**.
+5. After 1–2 minutes the app is available at:
 
 ```
-https://FOYDALANUVCHI-NOMI.github.io/soglom-bolajon/
+https://YOUR-USERNAME.github.io/healthy-child/
 ```
 
-> ⚠️ Asosiy fayl nomi aynan `index.html` boʻlishi kerak.
+> ⚠️ The main file must be named exactly `index.html`.
 
-## Savollarni oʻzgartirish
+## Editing the questions
 
-`index.html` ichidagi `const Q=[` qismida savollar turadi. Har bir savolda:
+The questions are in `index.html`, inside `const Q=[`. Each question has:
 
-- `e`: rasm (emoji)
-- `q`: savol matni
-- `o`: variantlar (**birinchisi har doim toʻgʻri javob**, ilova ularni oʻzi aralashtiradi)
-- `x`: javobdan keyin chiqadigan izoh
+- `e`: picture (emoji)
+- `q`: question text
+- `o`: answer options (**the first one is always the correct answer**; the app shuffles them)
+- `x`: explanation shown after answering
 
-## Texnologiya
+## Technology
 
-Oddiy HTML, CSS va JavaScript. Hech qanday kutubxona yoki server kerak emas.
+Plain HTML, CSS and JavaScript. No libraries or server needed.
